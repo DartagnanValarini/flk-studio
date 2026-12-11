@@ -13,11 +13,11 @@
     rel="stylesheet">
   <style>
     :root {
-      --lemon: #D2FF00;
+      --lemon: #D2FF00; --lemon-rgb: 210, 255, 0; --acento: #D600F2;
       --ink: #111112;
-      --lemon-050: #F6FFCC;
-      --lemon-600: #A6CC00;
-      --lemon-800: #6E8800;
+      --lemon-050: #FFFF9E;
+      --lemon-600: #679E00;
+      --lemon-800: #306100;
       --ink-800: #1C1C1E;
       --ink-700: #2A2A2D;
       --ink-500: #55555A;
@@ -28,7 +28,7 @@
       --win: #3DDC6B;
       --alert: #FF4D00;
       --info: #4D65FF;
-      --logo-bang: #5E7A00;
+      --logo-bang: #306100;
       --focus: #111112;
       --font-display: 'Bungee', system-ui, sans-serif;
       --font-body: 'Archivo', system-ui, sans-serif;
@@ -626,9 +626,9 @@
       width: 60%;
       height: 70%;
       transform: translateX(-50%);
-      background: linear-gradient(to top, rgba(210, 255, 0, .14), transparent);
-      border-left: 2px solid rgba(210, 255, 0, .35);
-      border-right: 2px solid rgba(210, 255, 0, .35);
+      background: linear-gradient(to top, rgba(var(--lemon-rgb), .14), transparent);
+      border-left: 2px solid rgba(var(--lemon-rgb), .35);
+      border-right: 2px solid rgba(var(--lemon-rgb), .35);
       clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%)
     }
 
@@ -653,7 +653,7 @@
       transform: translateX(-50%);
       font-size: 40px;
       z-index: 2;
-      filter: drop-shadow(0 0 12px rgba(210, 255, 0, .6))
+      filter: drop-shadow(0 0 12px rgba(var(--lemon-rgb), .6))
     }
 
     /* obstáculos neon */
@@ -683,7 +683,7 @@
       right: 0;
       bottom: 0;
       height: 40%;
-      background: radial-gradient(ellipse at 50% 120%, rgba(210, 255, 0, .25), transparent 70%);
+      background: radial-gradient(ellipse at 50% 120%, rgba(var(--lemon-rgb), .25), transparent 70%);
       z-index: 0
     }
 
@@ -812,6 +812,7 @@
       font-size: 12px
     }
   </style>
+  <script src="assets/flk-skin.js"></script>
 </head>
 
 <body>
@@ -981,7 +982,7 @@
     </div>
     <div class="foot-bottom">
       <span>© 2026 FLK! STUDIOS · feito pra ganhar 🏆</span>
-      <span>#D2FF00 · #111112</span>
+      <span data-flk-paleta>#D2FF00 · #111112</span>
     </div>
   </footer>
 
