@@ -14,13 +14,13 @@
   <style>
     /* ====== DESIGN SYSTEM FLK! — TOKENS ====== */
     :root {
-      --lemon: #D2FF00;
+      --lemon: #D2FF00; --lemon-rgb: 210, 255, 0; --acento: #D600F2;
       --ink: #111112;
-      --lemon-050: #F6FFCC;
-      --lemon-200: #E8FF66;
+      --lemon-050: #FFFF9E;
+      --lemon-200: #FFFF9E;
       --lemon-400: #D2FF00;
-      --lemon-600: #A6CC00;
-      --lemon-800: #6E8800;
+      --lemon-600: #679E00;
+      --lemon-800: #306100;
       --ink-900: #111112;
       --ink-800: #1C1C1E;
       --ink-700: #2A2A2D;
@@ -32,7 +32,7 @@
       --win: #3DDC6B;
       --alert: #FF4D00;
       --info: #4D65FF;
-      --logo-bang: #5E7A00;
+      --logo-bang: #306100;
       /* '!' do logo em fundo claro — contraste AA */
       --focus: #111112;
       --focus-halo: #D2FF00;
@@ -737,7 +737,7 @@
     }
 
     .work.b {
-      background: linear-gradient(135deg, #6E8800, #111112)
+      background: linear-gradient(135deg, var(--lemon-800), #111112)
     }
 
     .work.c {
@@ -925,6 +925,7 @@
       font-size: 12px
     }
   </style>
+  <script src="assets/flk-skin.js"></script>
 </head>
 
 <body>
@@ -1127,7 +1128,7 @@
     </div>
     <div class="foot-bottom">
       <span>© 2026 FLK! STUDIOS · feito pra ganhar 🏆</span>
-      <span>#D2FF00 · #111112</span>
+      <span data-flk-paleta>#D2FF00 · #111112</span>
     </div>
   </footer>
 
