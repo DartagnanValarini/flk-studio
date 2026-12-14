@@ -5,6 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FLK! Studios — Peça o orçamento do seu site</title>
+<meta property="og:title" content="FLK! Studios — Peça o orçamento do seu site">
+<meta property="og:description" content="Peça o orçamento do site do seu negócio. Sites pra pequenas empresas a partir de R$ 300.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FLK! Studios">
+<meta property="og:image" content="https://flkstudios.com.br/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FLK! Studios: seu negócio na internet a partir de R$ 300">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://flkstudios.com.br/assets/og-image.png">
 <meta name="description" content="Peça o orçamento do site do seu negócio. Sites pra pequenas empresas a partir de R$ 300.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -242,6 +252,7 @@
       <input type="text" id="_honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
       <button class="btn btn-primary btn-lg" style="width:100%" id="send">Pedir orçamento 🚀</button>
+      <p style="margin-top:12px;font-size:13px;color:var(--ink-500)">Ao enviar, você concorda com a nossa <a href="privacidade.html" style="text-decoration:underline">política de privacidade</a>.</p>
       <p id="sendErr" role="alert" style="display:none;margin-top:12px;color:var(--alert);font-weight:700">Ops, não rolou enviar agora 😬 Tenta de novo ou manda direto pra <a href="mailto:contato@flkstudios.com.br" style="color:inherit;text-decoration:underline">contato@flkstudios.com.br</a>.</p>
     </div>
 
@@ -318,7 +329,7 @@
       </div>
   </div>
   <div class="foot-bottom">
-    <span>© 2026 FLK! STUDIOS · sites pra pequenas empresas 🏆</span>
+    <span>© 2026 FLK! STUDIOS · sites pra pequenas empresas 🏆 · <a href="privacidade.html" style="text-decoration:underline">Privacidade</a></span>
     <span data-flk-paleta>#D2FF00 · #111112</span>
   </div>
 </footer>
@@ -413,5 +424,19 @@
     b.addEventListener('touchstart',down,{passive:true});b.addEventListener('touchend',up);b.addEventListener('touchcancel',up);
   });
 </script>
+
+<!-- ===== WHATSAPP FIXO ===== -->
+<style>
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:999;display:inline-flex;align-items:center;gap:8px;
+    background:var(--lemon,#D2FF00);color:#111112;font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-size:15px;
+    text-decoration:none;padding:13px 20px;border:3px solid #111112;border-radius:999px;box-shadow:0 6px 0 #111112;
+    transition:transform .09s ease,box-shadow .09s ease;-webkit-tap-highlight-color:transparent}
+  .wa-float .ic{font-size:20px;line-height:1}
+  .wa-float:hover{transform:translateY(-2px)}
+  .wa-float:active{transform:translateY(6px);box-shadow:0 0 0 #111112}
+  @media(max-width:640px){.wa-float{right:14px;bottom:14px;padding:12px 16px;font-size:14px}}
+  @media print{.wa-float{display:none}}
+</style>
+<a class="wa-float" href="https://wa.me/5511975420333?text=Oi!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener" aria-label="Pedir orçamento pelo WhatsApp"><span class="ic" aria-hidden="true">💬</span><span>Orçamento no zap</span></a>
 </body>
 </html>
