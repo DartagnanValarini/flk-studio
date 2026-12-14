@@ -237,7 +237,11 @@
         <span class="msg">Escreve pelo menos uma linha pra gente entender 😉</span>
       </div>
 
+      <!-- anti-spam: campo invisível que só robô preenche -->
+      <input type="text" id="_honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
       <button class="btn btn-primary btn-lg" style="width:100%" id="send">Mandar briefing 🚀</button>
+      <p id="sendErr" role="alert" style="display:none;margin-top:12px;color:var(--alert);font-weight:700">Ops, não rolou enviar agora 😬 Tenta de novo ou manda direto pra <a href="mailto:contato@flkstudios.com.br" style="color:inherit;text-decoration:underline">contato@flkstudios.com.br</a>.</p>
     </div>
 
     <!-- SUCESSO -->
@@ -252,8 +256,8 @@
   <div class="side">
     <div class="info">
       <h3>Fala direto 📞</h3>
-      <a href="mailto:oi@flk.studio">📧 oi@flk.studio</a>
-      <a href="#">💬 +55 11 9 9999-9999</a>
+      <a href="mailto:contato@flkstudios.com.br">📧 contato@flkstudios.com.br</a>
+      <a href="https://wa.me/5511975420333" target="_blank" rel="noopener">💬 +55 11 97542-0333</a>
       <span>📍 São Paulo · BR</span>
       <div class="socials">
         <a href="#" title="Instagram">📷</a>
@@ -316,8 +320,8 @@
     </div>
     <div class="col">
       <h5>Contato</h5>
-      <a href="mailto:oi@flk.studio">oi@flk.studio</a>
-      <a href="#">+55 11 9 9999-9999</a>
+      <a href="mailto:contato@flkstudios.com.br">contato@flkstudios.com.br</a>
+      <a href="https://wa.me/5511975420333" target="_blank" rel="noopener">+55 11 97542-0333</a>
       <a href="#">São Paulo · BR</a>
     </div>
   </div>
@@ -341,9 +345,12 @@
     }
   })();
 
-  // Validação simples + estado de sucesso (front-end demo)
+  // Validação + envio do briefing para contato@flkstudios.com.br (via FormSubmit)
+  var FORM_ENDPOINT='https://formsubmit.co/ajax/contato@flkstudios.com.br';
   var send=document.getElementById('send');
   var card=document.getElementById('formCard');
+  var sendErr=document.getElementById('sendErr');
+  var sendLabel=send.textContent;
   function setErr(id,cond){
     var f=document.getElementById('f-'+id);
     f.classList.toggle('invalid',cond);
@@ -357,10 +364,46 @@
     var okNome=setErr('nome',nome.length===0);
     var okEmail=setErr('email',!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email));
     var okMsg=setErr('msg',msg.length===0);
-    if(okNome&&okEmail&&okMsg){
+    if(!(okNome&&okEmail&&okMsg)) return;
+
+    var interesses=[].slice.call(document.querySelectorAll('.interests input:checked')).map(function(c){
+      return document.querySelector('label[for="'+c.id+'"]').textContent.trim();
+    });
+    var dados={
+      _subject:'Novo briefing pelo site — '+nome,
+      _replyto:email,
+      _template:'table',
+      _captcha:'false',
+      _honey:document.getElementById('_honey').value,
+      Nome:nome,
+      'E-mail':email,
+      'Empresa / Projeto':document.getElementById('empresa').value.trim()||'—',
+      'Orçamento':document.getElementById('budget').value||'—',
+      'Interesses':interesses.length?interesses.join(', '):'—',
+      Mensagem:msg
+    };
+
+    sendErr.style.display='none';
+    send.disabled=true;
+    send.textContent='Enviando... ⏳';
+
+    fetch(FORM_ENDPOINT,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(dados)
+    }).then(function(r){
+      return r.json().catch(function(){return {}}).then(function(j){
+        if(!r.ok||String(j.success)==='false') throw new Error(j.message||'falha');
+      });
+    }).then(function(){
       card.classList.add('sent');
       window.scrollTo({top:card.offsetTop-90,behavior:'smooth'});
-    }
+    }).catch(function(){
+      sendErr.style.display='block';
+    }).finally(function(){
+      send.disabled=false;
+      send.textContent=sendLabel;
+    });
   });
   // limpa o erro ao digitar
   ['nome','email','mensagem'].forEach(function(id){
