@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Do Pé · sucos integrais</title>
+  <meta name="description" content="Sucos integrais do nosso pomar, prensados e engarrafados no mesmo dia. Dez sabores, sem açúcar e sem água.">
+  <meta name="theme-color" content="#fbf3e6">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <!-- primeira pintura: nunca a página crua. Este script roda antes de qualquer arquivo: liga o tema (?tema=) e a
+       abertura. Com a abertura ligada, a primeira coisa pintada é a tela creme do contador, que já está no HTML. -->
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('js');
+      var t = /[?&]tema=(anil|uva|vermelho)\b/.exec(location.search);
+      if (t) r.classList.add('tema-' + t[1]);
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduzido) r.classList.add('reduzido');
+      var pronto = /[?&]pronto\b/.test(location.search) || reduzido || location.hash.length > 1;
+      // a home é uma tela só; com um sabor ou uma seção no endereço (#laranja, #safra), abre direto a página do produto
+      r.classList.add(location.hash.length > 1 && location.hash !== '#topo' ? 'modo-produto' : 'modo-inicio');
+      if (!pronto) {
+        r.classList.add('abertura-on');
+        setTimeout(function () { if (!window.__pomo) r.classList.remove('abertura-on'); }, 5000);
+      }
+    })();
+  </script>
+  <style>html{--pagina:#fbf3e6;background:var(--pagina)}html.tema-uva{--pagina:#fbf0ee}html.tema-vermelho{--pagina:#fbf1e8}body{margin:0}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}html.modo-inicio,html.modo-inicio body{overflow:hidden}.abertura{z-index:90;background:var(--pagina);display:none;position:fixed;inset:0;overflow:hidden}.abertura-on .abertura{display:block}</style>
+  <script type="module" crossorigin src="./assets/index-Eim6Vkbs.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-ijJgeOpM.css">
+</head>
+<body>
+  <div class="abertura" aria-hidden="true">
+    <div class="abertura__palco" data-palco></div>
+    <p class="abertura__conta"><span data-conta>0</span><span class="abertura__pct">%</span></p>
+    <div class="abertura__varre" data-varre></div>
+  </div>
+  <!-- nav: duas pílulas à esquerda, o logo no meio, o menu e a bola de destaque à direita -->
+<header class="nav" data-nav>
+  <div class="nav__lado">
+    <a class="pilula" href="#sabores"><span class="pilula__txt"><span>Sabores</span><span aria-hidden="true">Sabores</span></span></a>
+    <a class="pilula pilula--fantasma" href="#pomar"><span class="pilula__txt"><span>O pomar</span><span aria-hidden="true">O pomar</span></span></a>
+  </div>
+  <a class="nav__logo" href="#topo" aria-label="Do Pé, sucos integrais: voltar ao início">
+    <svg class="nav__simbolo" viewBox="0 0 300 300" aria-hidden="true">
+      <path class="s-fruta" d="M258.7 185.8L235.5 232.7L192.4 270.8L146.7 277.6L96 260.1L52.8 218L39.3 174.3L47.8 121.2L81.5 82.7L134.2 61.8L181 62.4L230.5 98L254 136.2Z"/>
+      <path class="s-folha" d="M160 66L189.8 70.6L215.7 67.5L234.8 50.7L248 22L217.3 15.6L192.6 21.3L173.2 37.4Z"/>
+      <path class="s-folha" d="M145.7 68.6L155 45L161 47L154.3 71.4Z"/>
+    </svg>
+    <span class="nav__nome">Do Pé</span>
+    <span class="nav__linha">sucos integrais</span>
+  </a>
+  <div class="nav__lado nav__lado--fim">
+    <button class="pilula" type="button" data-menu aria-expanded="false" aria-controls="menu">
+      <span class="pilula__txt"><span>Menu</span><span aria-hidden="true">Menu</span></span>
+    </button>
+    <a class="nav__bola" href="#comprar" aria-label="Onde comprar">
+      <svg viewBox="0 0 300 300" aria-hidden="true"><path d="M40 250L109.6 235.9L172.6 214.8L214 170.4L244.9 114.6L262 44L191.9 57.5L133.2 83.3L88.2 123.8L56.2 178.4Z"/></svg>
+    </a>
+  </div>
+</header>
+
+  <!-- menu: painel na cor de destaque que desce do alto; os itens em serifa gigante, cada um mais recuado, com fios -->
+<div class="menu" id="menu" data-menu-painel aria-hidden="true" inert>
+  <nav class="menu__lista" aria-label="Seções">
+    <a class="menu__item" href="#topo" style="--recuo: 0"><span class="menu__txt">Início</span></a>
+    <a class="menu__item" href="#sabor" style="--recuo: 1"><span class="menu__txt">O sabor</span></a>
+    <a class="menu__item" href="#sabores" style="--recuo: 2"><span class="menu__txt">Sabores</span></a>
+    <a class="menu__item" href="#pomar" style="--recuo: 3"><span class="menu__txt">O pomar</span></a>
+    <a class="menu__item" href="#safra" style="--recuo: 4"><span class="menu__txt">Safra</span></a>
+  </nav>
+  <div class="menu__pe">
+    <a class="menu__link" href="#comprar">Onde comprar</a>
+    <a class="menu__link" href="#contato">WhatsApp</a>
+    <a class="menu__link" href="#contato">Instagram</a>
+  </div>
+</div>
+
+  <main>
+    <!-- hero: o pomo gigante nasce do pé da tela com a frase em anel; na frente, a fila das dez garrafas (motion/fila.js) -->
+<section class="hero" id="topo" data-hero aria-label="Os sabores da Do Pé">
+  <h1 class="sr">Do Pé: sucos integrais do nosso pomar, prensados e engarrafados no mesmo dia.</h1>
+  <div class="hero__forma" aria-hidden="true">
+    <svg class="hero__pomo" viewBox="0 0 300 300">
+      <path d="M162.5 57.2L209.8 72.9L246.9 105.6L263.8 148.2L263.8 197.7L246.1 239.5L206.6 271.7L160.1 285.4L112.6 277.3L71.8 257.8L43.3 221.4L30.2 173.3L44.2 120.5L74.3 79.4L109 62.1Z"/>
+      <path class="hero__folha" d="M155 57L167.1 57.3L176.8 53.6L184.5 46.6L190 36L178.3 36.3L167.8 38.7L160.8 46.8Z"/>
+      <path d="M147.8 57.6L150.4 45.7L153.6 46.3L152.2 58.4Z"/>
+    </svg>
+    <svg class="hero__anel" viewBox="0 0 300 300">
+      <defs><path id="anel-frase" d="M150 78a92 92 0 1 1 -0.01 0Z"/></defs>
+      <g class="hero__anel-giro">
+        <text><textPath href="#anel-frase" textLength="578" lengthAdjust="spacing" data-anel>do pé para a garrafa · no mesmo dia · do pé para a garrafa · no mesmo dia ·</textPath></text>
+      </g>
+    </svg>
+  </div>
+  <div class="hero__fila" data-fila role="group" aria-roledescription="carrossel" aria-label="Os dez sabores. Arraste ou use as setas.">
+    <ul class="hero__trilho" data-trilho></ul>
+  </div>
+</section>
+
+    <!-- a página do produto: tudo o que vem depois do hero (fica inerte na home; motion/troca.js) -->
+    <!-- o sabor: o alto da página do produto. O nome gigante fica preso enquanto a garrafa sobe do pé, girando o rótulo
+     das costas para a frente, e para por cima dele; depois a ficha. A garrafa que aparece aqui é a mesma que foi
+     clicada na fila ou na grade: ela voa até o pé (motion/troca.js e motion/sabor.js). -->
+<section class="sabor" id="sabor" data-sabor-secao data-cena aria-labelledby="sabor-h">
+  <div class="sabor__cena">
+    <div class="sabor__fixo">
+      <h2 class="sr" id="sabor-h" data-s-nome-sr>Suco de laranja</h2>
+      <p class="sabor__titulo" aria-hidden="true"><span class="linha"><span data-s-linha1>Suco de</span></span><span class="linha"><span data-s-linha2>Laranja</span></span></p>
+      <p class="sabor__lado sabor__lado--esq" data-s-tipo>Cítrico</p>
+      <p class="sabor__lado sabor__lado--dir">Colhido e<br>engarrafado no dia</p>
+      <div class="sabor__garrafa" data-s-garrafa></div>
+    </div>
+  </div>
+  <div class="sabor__ficha">
+    <svg class="folhinha" viewBox="0 0 300 300" aria-hidden="true"><path d="M40 250L109.6 235.9L172.6 214.8L214 170.4L244.9 114.6L262 44L191.9 57.5L133.2 83.3L88.2 123.8L56.2 178.4Z"/></svg>
+    <p class="sabor__descr" data-s-descr></p>
+    <p class="sabor__ingr"><b>Ingredientes:</b> <span data-s-ingr></span></p>
+    <svg class="folhinha" viewBox="0 0 300 300" aria-hidden="true"><path d="M40 250L109.6 235.9L172.6 214.8L214 170.4L244.9 114.6L262 44L191.9 57.5L133.2 83.3L88.2 123.8L56.2 178.4Z"/></svg>
+    <div class="sabor__colunas">
+      <div class="sabor__col">
+        <h3 class="sabor__rot">Combina com</h3>
+        <p data-s-combina></p>
+      </div>
+      <div class="sabor__col">
+        <h3 class="sabor__rot">Tamanhos</h3>
+        <ul class="sabor__tamanhos" data-s-tamanhos></ul>
+      </div>
+      <div class="sabor__col">
+        <h3 class="sabor__rot">Validade</h3>
+        <p data-s-validade></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- fotos: fila sem fim para arrastar, com uma foto no meio e as vizinhas cortadas nas bordas, e a pílula "Arraste"
+     (motion/fotos.js); no toque, o dedo de lado anda a fila -->
+<section class="fotos" aria-label="Fotos dos sucos" data-cena>
+  <div class="fotos__trilho" data-fotos tabindex="0" aria-label="Fotos: arraste para o lado ou use as setas">
+    <figure class="fotos__item"><img src="./fotos/mesa-1200.webp" srcset="./fotos/mesa-800.webp 800w, ./fotos/mesa-1200.webp 1200w, ./fotos/mesa.webp 1536w" sizes="(max-width: 760px) 84vw, 64vw" width="1536" height="1024" alt="Garrafas de laranja, maracujá, goiaba, uva e melancia deitadas numa mesa de pedra com frutas cortadas" loading="lazy" decoding="async" draggable="false"></figure>
+    <figure class="fotos__item"><img src="./fotos/maracuja-1200.webp" srcset="./fotos/maracuja-800.webp 800w, ./fotos/maracuja-1200.webp 1200w, ./fotos/maracuja.webp 1536w" sizes="(max-width: 760px) 84vw, 64vw" width="1536" height="1024" alt="Garrafa de maracujá sobre fundo verde, com maracujás inteiros e um cortado" loading="lazy" decoding="async" draggable="false"></figure>
+    <figure class="fotos__item"><img src="./fotos/cafe-1200.webp" srcset="./fotos/cafe-800.webp 800w, ./fotos/cafe-1200.webp 1200w, ./fotos/cafe.webp 1536w" sizes="(max-width: 760px) 84vw, 64vw" width="1536" height="1024" alt="Mão servindo suco de laranja num copo com gelo, com bolo de fubá e café na mesa" loading="lazy" decoding="async" draggable="false"></figure>
+    <figure class="fotos__item"><img src="./fotos/caixote-1200.webp" srcset="./fotos/caixote-800.webp 800w, ./fotos/caixote-1200.webp 1200w, ./fotos/caixote.webp 1536w" sizes="(max-width: 760px) 84vw, 64vw" width="1536" height="1024" alt="Caixote de madeira com garrafas de caju, goiaba e laranja à sombra de uma laranjeira" loading="lazy" decoding="async" draggable="false"></figure>
+    <figure class="fotos__item"><img src="./fotos/verao-1200.webp" srcset="./fotos/verao-800.webp 800w, ./fotos/verao-1200.webp 1200w, ./fotos/verao.webp 1536w" sizes="(max-width: 760px) 84vw, 64vw" width="1536" height="1024" alt="Mãos segurando uma garrafa gelada de suco de melancia na beira da piscina" loading="lazy" decoding="async" draggable="false"></figure>
+  </div>
+</section>
+
+    <!-- os sabores: os dez em cards. No hover (foco ou toque) o card inclina, ganha a cor do sabor e as frutas de papel
+     saltam de trás da garrafa, vazando da borda; o clique leva ao sabor (motion/sabores.js monta os cards do config) -->
+<section class="sabores" id="sabores" aria-labelledby="sabores-h">
+  <h2 class="sabores__titulo" id="sabores-h"><span>Os sabores</span><span>do pomar</span></h2>
+  <ul class="sabores__grade" data-grade></ul>
+</section>
+
+    <!-- o pomar: o título, a foto num card que cresce até a tela cheia com a frase por cima, o parágrafo entre folhas e as
+     frutas de papel em paralaxe em volta de uma frase curta (motion/pomar.js) -->
+<section class="pomar" id="pomar" data-cena aria-labelledby="pomar-h">
+  <h2 class="pomar__titulo" id="pomar-h">O pomar</h2>
+  <div class="pomar__foto" data-pomar-foto>
+    <div class="pomar__moldura" data-pomar-moldura>
+      <img src="./fotos/pomar-1200.webp" srcset="./fotos/pomar-800.webp 800w, ./fotos/pomar-1200.webp 1200w, ./fotos/pomar.webp 1536w" sizes="100vw" width="1536" height="1024" alt="Fileiras de laranjeiras carregadas no começo da manhã, com caixotes de colheita encostados num pé" loading="lazy" decoding="async">
+      <p class="pomar__frase" data-pomar-frase><span>Colhido de manhã,</span><span>engarrafado à tarde</span></p>
+    </div>
+  </div>
+</section>
+<section class="pomar-texto" aria-label="Como a Do Pé faz o suco">
+  <div class="pomar__texto">
+    <svg class="folhinha" viewBox="0 0 300 300" aria-hidden="true"><path d="M40 250L109.6 235.9L172.6 214.8L214 170.4L244.9 114.6L262 44L191.9 57.5L133.2 83.3L88.2 123.8L56.2 178.4Z"/></svg>
+    <p>A Do Pé começou num quintal com doze pés de laranja e virou pomar. Hoje são dez frutas, colhidas à mão quando estão maduras no pé, lavadas, prensadas a frio e engarrafadas no mesmo dia, sem açúcar, sem água e sem conservante. Não tem estoque de polpa: quando a safra acaba, o sabor sai da prateleira e volta no ano seguinte.</p>
+    <svg class="folhinha" viewBox="0 0 300 300" aria-hidden="true"><path d="M40 250L109.6 235.9L172.6 214.8L214 170.4L244.9 114.6L262 44L191.9 57.5L133.2 83.3L88.2 123.8L56.2 178.4Z"/></svg>
+  </div>
+</section>
+<section class="pomar-frutas" data-cena aria-label="O mote da Do Pé">
+  <div class="pomar__frutas" data-pomar-frutas>
+    <p class="pomar__mote" data-pomar-mote>Se não deu no pé,<br>não vai pra garrafa.</p>
+  </div>
+</section>
+
+    <!-- safra: o calendário dos sucos em tabela de fios. As abas em pílula, presas no pé da tela enquanto a seção passa,
+     trocam entre o que está na safra neste mês e o que vem depois (motion/safra.js monta as linhas do config) -->
+<section class="safra" id="safra" aria-labelledby="safra-h">
+  <h2 class="safra__titulo" id="safra-h">Safra</h2>
+  <p class="safra__intro">Suco integral não se faz de fruta guardada. Cada sabor sai quando a fruta dá no pé e some da prateleira quando a safra acaba.</p>
+  <p class="safra__caixas" data-safra-mes>Caixas com 6 e 12 garrafas</p>
+  <div class="safra__corpo">
+  <div class="safra__tabela" role="table" aria-label="Quando sai cada suco">
+    <div class="safra__linha safra__linha--cab" role="row">
+      <span role="columnheader">Sabor</span><span role="columnheader">Quando sai</span><span role="columnheader">Garrafas</span>
+    </div>
+    <div data-safra-linhas role="rowgroup"></div>
+  </div>
+  <div class="safra__abas" role="tablist" aria-label="Filtrar a safra">
+    <button class="safra__aba is-ativa" type="button" role="tab" aria-selected="true" data-aba="agora">Na safra agora</button>
+    <button class="safra__aba" type="button" role="tab" aria-selected="false" data-aba="depois">Logo mais</button>
+  </div>
+  </div>
+</section>
+
+  </main>
+  <!-- rodapé: verde-mata, POMO de borda a borda com o "sucos do pé", o pedido pelo WhatsApp e as colunas -->
+<footer class="rodape" id="comprar" data-escuro data-produto aria-labelledby="rodape-h">
+  <h2 class="sr" id="rodape-h">Onde comprar e contato</h2>
+  <div class="rodape__marca" aria-hidden="true">
+    <span class="rodape__nome" data-rodape-nome><span>P</span><span>O</span><span>M</span><span>O</span></span>
+    <span class="rodape__linha">sucos integrais</span>
+  </div>
+  <div class="rodape__grade">
+    <div class="rodape__col rodape__col--marca">
+      <svg class="rodape__simbolo" viewBox="0 0 300 300" aria-hidden="true">
+        <path class="s-fruta" d="M258.7 185.8L235.5 232.7L192.4 270.8L146.7 277.6L96 260.1L52.8 218L39.3 174.3L47.8 121.2L81.5 82.7L134.2 61.8L181 62.4L230.5 98L254 136.2Z"/>
+        <path class="s-folha" d="M160 66L189.8 70.6L215.7 67.5L234.8 50.7L248 22L217.3 15.6L192.6 21.3L173.2 37.4Z"/>
+        <path class="s-folha" d="M145.7 68.6L155 45L161 47L154.3 71.4Z"/>
+      </svg>
+      <p>Do Pé · sucos integrais<br>Projeto conceito FLK! Studios</p>
+    </div>
+    <nav class="rodape__col" aria-label="Seções">
+      <h3 class="rodape__rot">Navegue</h3>
+      <a class="rodape__link" href="#topo">Início</a>
+      <a class="rodape__link" href="#sabor">O sabor</a>
+      <a class="rodape__link" href="#sabores">Sabores</a>
+      <a class="rodape__link" href="#pomar">O pomar</a>
+      <a class="rodape__link" href="#safra">Safra</a>
+    </nav>
+    <div class="rodape__col">
+      <h3 class="rodape__rot">Onde comprar</h3>
+      <p>Em empórios e mercados de bairro, e direto do sítio: caixas com 6 ou 12 garrafas, entregues geladas.</p>
+      <a class="rodape__cta" href="#" data-whatsapp>
+        <span class="rodape__cta-txt"><span>Fazer um pedido</span><span aria-hidden="true">Fazer um pedido</span></span>
+        <svg viewBox="0 0 300 300" aria-hidden="true"><path d="M40 250L109.6 235.9L172.6 214.8L214 170.4L244.9 114.6L262 44L191.9 57.5L133.2 83.3L88.2 123.8L56.2 178.4Z"/></svg>
+      </a>
+    </div>
+    <div class="rodape__col" id="contato">
+      <h3 class="rodape__rot">Fale com a gente</h3>
+      <a class="rodape__link" href="#" data-whatsapp>WhatsApp</a>
+      <a class="rodape__link" href="#" data-email>E-mail</a>
+      <a class="rodape__link" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+  <div class="rodape__pe">
+    <a class="rodape__link" href="#topo">Política de privacidade</a>
+    <span>© <span data-ano>2026</span> Do Pé. Suco integral é só fruta.</span>
+  </div>
+</footer>
+
+  <div class="cursor-rotulo" aria-hidden="true">
+    <div class="cursor-rotulo__in">
+      <svg viewBox="0 0 300 300"><path d="M40 250L109.6 235.9L172.6 214.8L214 170.4L244.9 114.6L262 44L191.9 57.5L133.2 83.3L88.2 123.8L56.2 178.4Z"/></svg>
+      <span data-cursor-txt>Ver o sabor</span>
+    </div>
+  </div>
+<!-- selo FLK! Studios: projeto conceito -->
+<a href="https://flkstudios.com.br/flki-portfolio.html" id="flk-selo" aria-label="Projeto conceito da FLK! Studios. Ver portfólio"
+ style="position:fixed;left:12px;bottom:12px;z-index:2147483647;display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 10px;background:#111112;color:#fff;border:2px solid #D2FF00;border-radius:999px;box-shadow:3px 3px 0 #D2FF00;font:700 11px/1 ui-monospace,'Space Mono',SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-decoration:none;text-transform:uppercase;opacity:.92">
+ <span style="color:#D2FF00">FLK!</span><span>projeto conceito</span></a>
+
+</body>
+</html>

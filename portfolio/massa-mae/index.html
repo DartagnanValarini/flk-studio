@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Massa Mãe — pizza e pão de fermentação natural</title>
+  <meta name="description" content="Padaria de fermentação natural: pão e pizza de massa de 48 horas e forno a lenha a 450 °C. Delivery, retirada e reservas de terça a domingo.">
+  <meta name="theme-color" content="#f0e8db">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./img/pizza-margherita.webp" as="image" type="image/webp" fetchpriority="high">
+  <script type="module" crossorigin src="./assets/index-Cc7pg7zr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BSet8bXC.css">
+</head>
+<body class="is-loading">
+  <a class="skip" href="#pedido" data-go="pedido" data-focus=".opt__link">Ir para o pedido</a>
+
+  <header class="nav" data-theme="claro">
+    <nav class="nav__links" aria-label="Seções">
+      <a class="lnk" href="#cardapio" data-go="cardapio" data-focus=".plate-hit">Cardápio</a>
+      <a class="lnk" href="#forno" data-go="forno">Forno</a>
+      <a class="lnk" href="#pedido" data-go="pedido" data-focus=".opt__link">Delivery</a>
+      <a class="lnk" href="#pedido" data-go="reservas" data-focus="#reservas .opt__link">Reservas</a>
+    </nav>
+    <p class="nav__hours">Ter a dom, 18h às 23h</p>
+  </header>
+
+  <main>
+    <!-- O palco: um pin só, do hero ao card de pedido. A pizza atravessa todas as cenas. -->
+    <section class="film" id="topo" aria-label="Massa Mãe: do forno à caixa">
+      <div class="stage">
+        <div class="stage__bg" aria-hidden="true"></div>
+
+        <!-- camadas de trás: a palavra, os nomes dos sabores e a janela (forno, massa, caixa) -->
+        <h1 class="word" data-rise><span class="word__in">Massa Mãe</span></h1>
+
+        <div class="names" aria-hidden="true">
+          <p class="name" data-rise data-i="0"><span class="name__in">Margherita</span></p>
+          <p class="name" data-rise data-i="1"><span class="name__in">Marinara</span></p>
+          <p class="name" data-rise data-i="2"><span class="name__in">Calabresa</span></p>
+          <p class="name" data-rise data-i="3"><span class="name__in">4 queijos</span></p>
+          <p class="name" data-rise data-i="4"><span class="name__in">Portuguesa</span></p>
+        </div>
+
+        <div class="win" aria-hidden="true">
+          <div class="win__layer win__layer--forno"><img src="./img/forno.webp" alt="" width="1600" height="1067" decoding="async"></div>
+          <div class="win__layer win__layer--massa"><img src="./img/massa.webp" alt="" width="1600" height="1067" decoding="async"></div>
+          <div class="win__layer win__layer--kraft"></div>
+          <div class="win__layer win__layer--caixa"><img src="./img/caixa-base.webp" alt="" width="1200" height="1200" decoding="async"></div>
+          <i class="win__lip"></i>
+        </div>
+
+        <!-- a pizza: inteira, em fatias e no prato giratório do cardápio -->
+        <div class="pz" aria-hidden="true">
+          <i class="pz__shadow"></i>
+          <div class="pz__body">
+            <img class="pz__whole" src="./img/pizza-margherita.webp" alt="" width="1400" height="1400" decoding="async">
+            <div class="pz__slices"></div>
+            <div class="pz__cuts"><i></i><i></i><i></i><i></i></div>
+            <i class="pz__fire"></i>
+          </div>
+        </div>
+
+        <div class="platter" aria-hidden="true">
+          <div class="plate"><i class="plate__shadow"></i><img src="./img/pizza-margherita.webp" alt="" width="1400" height="1400" decoding="async"></div>
+          <div class="plate"><i class="plate__shadow"></i><img src="./img/pizza-marinara.webp" alt="" width="1400" height="1400" decoding="async"></div>
+          <div class="plate"><i class="plate__shadow"></i><img src="./img/pizza-calabresa.webp" alt="" width="1400" height="1400" decoding="async"></div>
+          <div class="plate"><i class="plate__shadow"></i><img src="./img/pizza-4queijos.webp" alt="" width="1400" height="1400" decoding="async"></div>
+          <div class="plate"><i class="plate__shadow"></i><img src="./img/pizza-portuguesa.webp" alt="" width="1400" height="1400" decoding="async"></div>
+        </div>
+
+        <!-- camadas da frente: a tampa da caixa e o card de pedido -->
+        <div class="lid" aria-hidden="true">
+          <div class="lid__flap">
+            <div class="lid__face lid__face--out"><span class="stamp">Massa Mãe</span><i class="lid__shade"></i></div>
+            <div class="lid__face lid__face--in"><i class="lid__shade"></i></div>
+          </div>
+        </div>
+
+        <!-- textos de cada cena (entram e saem por marco) -->
+        <div class="loader" aria-hidden="true">
+          <p class="loader__count"><span class="loader__num">0</span>&nbsp;h</p>
+          <p class="loader__cap">de fermentação</p>
+        </div>
+
+        <div class="hero">
+          <p class="hero__left side">Massa de 48 horas<br>e forno a lenha<br>a 450&nbsp;°C.</p>
+          <p class="hero__right side">Delivery e retirada<br><a class="lnk" href="mailto:pedidos@massamae.example">pedidos@massamae.example</a></p>
+          <div class="cta-row"><a class="btn hero__cta" href="#pedido" data-go="pedido"><span class="btn__pill">Fazer pedido</span><span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></div>
+        </div>
+
+        <div class="corte">
+          <h2 class="corte__title title">Borda alta,<br>centro fino.</h2>
+          <p class="corte__text side">Napolitana de 35&nbsp;cm, cortada em oito na hora de sair do forno.</p>
+        </div>
+
+        <section class="menu" id="cardapio" aria-label="Cardápio">
+          <h2 class="sr-only">Cardápio: cinco sabores</h2>
+          <button class="plate-hit" type="button" aria-label="Girar o prato para o próximo sabor"></button>
+          <ol class="menu__list">
+            <li class="flavor" data-i="0">
+              <h3 class="sr-only">Margherita</h3>
+              <p class="flavor__step">Sabor 1 de 5</p>
+              <p class="flavor__desc side">Tomate pelado, fior di latte, manjericão e azeite.</p>
+              <p class="flavor__price"><span>R$&nbsp;58</span><small>35 cm · 8 fatias</small></p>
+              <div class="cta-row"><a class="btn flavor__cta" href="#pedido" data-go="pedido"><span class="btn__pill">Pedir margherita</span><span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></div>
+            </li>
+            <li class="flavor" data-i="1">
+              <h3 class="sr-only">Marinara</h3>
+              <p class="flavor__step">Sabor 2 de 5</p>
+              <p class="flavor__desc side">Tomate pelado, alho, orégano e azeite. Sem queijo.</p>
+              <p class="flavor__price"><span>R$&nbsp;49</span><small>35 cm · 8 fatias</small></p>
+              <div class="cta-row"><a class="btn flavor__cta" href="#pedido" data-go="pedido"><span class="btn__pill">Pedir marinara</span><span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></div>
+            </li>
+            <li class="flavor" data-i="2">
+              <h3 class="sr-only">Calabresa</h3>
+              <p class="flavor__step">Sabor 3 de 5</p>
+              <p class="flavor__desc side">Muçarela, calabresa defumada, cebola e azeitona preta.</p>
+              <p class="flavor__price"><span>R$&nbsp;62</span><small>35 cm · 8 fatias</small></p>
+              <div class="cta-row"><a class="btn flavor__cta" href="#pedido" data-go="pedido"><span class="btn__pill">Pedir calabresa</span><span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></div>
+            </li>
+            <li class="flavor" data-i="3">
+              <h3 class="sr-only">Quatro queijos</h3>
+              <p class="flavor__step">Sabor 4 de 5</p>
+              <p class="flavor__desc side">Muçarela, gorgonzola, parmesão e provolone.</p>
+              <p class="flavor__price"><span>R$&nbsp;66</span><small>35 cm · 8 fatias</small></p>
+              <div class="cta-row"><a class="btn flavor__cta" href="#pedido" data-go="pedido"><span class="btn__pill">Pedir 4 queijos</span><span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></div>
+            </li>
+            <li class="flavor" data-i="4">
+              <h3 class="sr-only">Portuguesa</h3>
+              <p class="flavor__step">Sabor 5 de 5</p>
+              <p class="flavor__desc side">Muçarela, presunto, ovo, cebola, ervilha e azeitona.</p>
+              <p class="flavor__price"><span>R$&nbsp;64</span><small>35 cm · 8 fatias</small></p>
+              <div class="cta-row"><a class="btn flavor__cta" href="#pedido" data-go="pedido"><span class="btn__pill">Pedir portuguesa</span><span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="forno" id="forno" aria-label="Forno">
+          <h2 class="forno__title title"><span class="forno__num">90</span> segundos<br><em>a 450&nbsp;°C.</em></h2>
+          <p class="forno__text side">Lenha, cúpula de tijolo e chão de pedra. A borda infla e pinta antes de o centro passar do ponto.</p>
+        </section>
+
+        <section class="massa" aria-label="Massa">
+          <h2 class="massa__num" data-rise><span class="massa__in">48 h</span></h2>
+          <p class="massa__cap">de fermentação</p>
+          <p class="massa__glass">Farinha tipo 00, água, sal e fermento natural. A massa descansa dois dias antes de abrir.</p>
+        </section>
+
+        <section class="order" id="pedido" aria-label="Pedido">
+          <div class="order__card">
+            <div class="order__head">
+              <span class="stamp order__stamp" aria-hidden="true">Massa Mãe</span>
+              <h2 class="order__title title">Como vai<br>ser hoje?</h2>
+            </div>
+            <ul class="order__opts">
+              <li class="opt">
+                <a class="opt__link" href="#pedido" data-demo>
+                  <span class="opt__name">Delivery</span>
+                  <span class="opt__desc">Em até 40 minutos, na caixa que segura o calor.</span>
+                  <span class="opt__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+                </a>
+              </li>
+              <li class="opt">
+                <a class="opt__link" href="#pedido" data-demo>
+                  <span class="opt__name">Retirada</span>
+                  <span class="opt__desc">Pronta em 20 minutos no balcão.</span>
+                  <span class="opt__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+                </a>
+              </li>
+              <li class="opt" id="reservas">
+                <a class="opt__link" href="#pedido" data-demo>
+                  <span class="opt__name">Reservar mesa</span>
+                  <span class="opt__desc">Terça a domingo, das 18h às 23h.</span>
+                  <span class="opt__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <i class="stage__dim" aria-hidden="true"></i>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé: o espelho da hero. A palavra cresce atrás dos morros da gravura. -->
+  <footer class="rodape">
+    <div class="rodape__tear" aria-hidden="true"></div>
+    <div class="rodape__top">
+      <p class="rodape__lead title">Pede que<br>a gente assa.</p>
+      <a class="btn rodape__cta" href="#pedido" data-go="pedido"><span class="btn__pill">Fazer pedido</span><span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+    <div class="rodape__info">
+      <p><span class="rodape__k">Horário</span>Ter a dom, 18h às 23h</p>
+      <p><span class="rodape__k">Endereço</span>Rua das Oliveiras, 480</p>
+      <p><span class="rodape__k">Pedidos</span><a class="lnk" href="mailto:pedidos@massamae.example">pedidos@massamae.example</a></p>
+      <p><span class="rodape__k">Siga</span><a class="lnk" href="#" data-demo rel="noopener">Instagram</a><span class="rodape__sep" aria-hidden="true">·</span><a class="lnk" href="#" data-demo rel="noopener">WhatsApp</a></p>
+    </div>
+    <div class="rodape__scene">
+      <p class="rodape__word" data-rise aria-hidden="true"><span class="rodape__in">Massa Mãe</span></p>
+      <img class="rodape__land" src="./img/gravura.webp" alt="Gravura vermelha de campos de trigo, pés de tomate e uma casa com forno a lenha" width="2000" height="900" loading="lazy" decoding="async">
+    </div>
+    <div class="rodape__end">
+      <p>© 2026 Massa Mãe Padaria</p>
+      <a class="lnk" href="#topo" data-go="topo">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+<!-- selo FLK! Studios: projeto conceito -->
+<a href="https://flkstudios.com.br/flki-portfolio.html" id="flk-selo" aria-label="Projeto conceito da FLK! Studios. Ver portfólio"
+ style="position:fixed;left:12px;bottom:12px;z-index:2147483647;display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 10px;background:#111112;color:#fff;border:2px solid #D2FF00;border-radius:999px;box-shadow:3px 3px 0 #D2FF00;font:700 11px/1 ui-monospace,'Space Mono',SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-decoration:none;text-transform:uppercase;opacity:.92">
+ <span style="color:#D2FF00">FLK!</span><span>projeto conceito</span></a>
+
+</body>
+</html>

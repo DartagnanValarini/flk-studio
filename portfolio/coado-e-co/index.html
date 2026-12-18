@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Coado &amp; Co. · Café &amp; café da manhã</title>
+  <meta name="description" content="Cafeteria de bairro com café da manhã: espresso tirado na hora, pão na chapa, bolo do dia e a mesa de sempre.">
+  <meta name="theme-color" content="#FBF7EE">
+  <!-- as grades de foto (a casa, para levar, visite) vão até 1520 px de largura -->
+  <meta name="escala-largura" content="1520">
+  <link rel="icon" href="./marca/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/chillax-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/chillax-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./modelos/xicara.glb" as="fetch" crossorigin>
+  <!-- primeira pintura: o creme claro já no fundo e o nome no lugar, vazio (tom sobre tom). A folha do site vem em
+       <link> (segura a pintura até chegar), nunca pelo JS. Enquanto a xícara baixa (classe .carregando), o nome enche
+       de chocolate de baixo para cima pelo download real; cheio, a xícara pousa e o topo chega. Se o JS não subir em 6 s,
+       a trava cai e a página aparece inteira, sem a xícara. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js', 'carregando');
+      var tema = new URLSearchParams(location.search).get('tema');
+      if (tema) d.setAttribute('data-tema', tema);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      setTimeout(function () { if (!window.__hazelViva) d.classList.remove('js', 'carregando'); }, 6000);
+    })();
+  </script>
+  <style>html{color:#4a2514;background:#fbf7ee}body{margin:0}.palco{opacity:0}.carregando{overflow:hidden}.carregando .topo{opacity:0}.carregando .sbar{display:none}</style>
+  <script type="module" crossorigin src="./assets/index-Bk7FNRfp.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-JqCj942Q.css">
+</head>
+<body>
+  <a class="pular" href="#manifesto">Pular a abertura</a>
+
+  <header class="topo">
+  <a class="topo__logo" href="#inicio" aria-label="Coado &amp; Co., voltar ao início">Coado &amp; Co.</a>
+  <nav class="topo__links" aria-label="Seções">
+    <a href="#dia">O dia</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#casa">A casa</a>
+  </nav>
+  <a class="botao topo__botao" href="#visite">Como chegar</a>
+</header>
+
+
+  <main>
+    <section class="hero" id="inicio" aria-label="Coado &amp; Co., café e café da manhã">
+  <h1 class="hero__nome">
+    <span class="oculto">Coado &amp; Co., café e café da manhã</span>
+    <span class="hero__vazio" aria-hidden="true">Coado</span>
+    <span class="hero__cheio" aria-hidden="true">Coado</span>
+  </h1>
+  <div class="hero__xicara" data-palco="hero" aria-hidden="true"></div>
+  <!-- o café da manhã no ar, em volta da xícara: .atras passa por baixo dela; data-z é a profundidade -->
+  <div class="hero__ar" aria-hidden="true">
+    <img class="peca peca--grao-a atras" data-z="0.55" src="./cafe/grao-a-longe.webp" alt="" decoding="async">
+    <img class="peca peca--acucar-a atras" data-z="0.65" src="./cafe/acucar-a-longe.webp" alt="" decoding="async">
+    <img class="peca peca--grao-d atras" data-z="0.6" src="./cafe/grao-d-longe.webp" alt="" decoding="async">
+    <img class="peca peca--pao-a atras" data-z="0.85" src="./cafe/pao-a.webp" srcset="cafe/m/pao-a.webp 290w, cafe/pao-a.webp 420w" sizes="(max-aspect-ratio: 3/4) 22vw, 11vw" alt="" decoding="async">
+    <img class="peca peca--grao-b" data-z="0.95" src="./cafe/grao-b.webp" alt="" decoding="async">
+    <img class="peca peca--acucar-b" data-z="1" src="./cafe/acucar-b.webp" alt="" decoding="async">
+    <img class="peca peca--pao-b" data-z="1.15" src="./cafe/pao-b.webp" srcset="cafe/m/pao-b.webp 275w, cafe/pao-b.webp 480w" sizes="(max-aspect-ratio: 3/4) 21vw, 9vw" alt="" decoding="async">
+    <img class="peca peca--bolo" data-z="1.2" src="./cafe/bolo.webp" srcset="cafe/m/bolo.webp 470w, cafe/bolo.webp 760w" sizes="(max-aspect-ratio: 3/4) 36vw, 17vw" alt="" decoding="async">
+    <img class="peca peca--grao-c" data-z="1.3" src="./cafe/grao-c.webp" alt="" decoding="async">
+    <img class="peca peca--croissant" data-z="1.35" src="./cafe/croissant.webp" srcset="cafe/m/croissant.webp 720w, cafe/croissant.webp 900w" sizes="(max-aspect-ratio: 3/4) 55vw, 24vw" alt="" decoding="async">
+  </div>
+</section>
+
+
+    <section class="manifesto" id="manifesto" data-cena>
+  <div class="manifesto__preso">
+    <p class="manifesto__texto" data-acende>A Coado não é só um endereço. É a mesa de sempre, o pão saindo às sete e alguém que já sabe como você toma o seu café.</p>
+    <div class="manifesto__xicara" data-palco="manifesto" aria-hidden="true"></div>
+  </div>
+</section>
+
+
+    <section class="letreiro" aria-label="Bebidas da casa">
+  <div class="letreiro__faixa" data-letreiro>
+    <div class="letreiro__grupo">
+      <span>Espresso</span><img src="./adesivos/croissant-traco.svg" alt="" width="1130" height="801">
+      <span>Cappuccino</span><img src="./adesivos/graos-traco.svg" alt="" width="1023" height="790">
+      <span>Coado do dia</span><img src="./adesivos/pao-de-queijo-traco.svg" alt="" width="900" height="805">
+      <span>Mocha</span><img src="./adesivos/bolo-traco.svg" alt="" width="993" height="859">
+      <span>Pingado</span><img src="./adesivos/coador-traco.svg" alt="" width="861" height="1000">
+      <span>Flat white</span><img src="./adesivos/torrada-traco.svg" alt="" width="984" height="886">
+    </div>
+  </div>
+  <div class="letreiro__xicara" data-palco="letreiro" aria-hidden="true"></div>
+</section>
+
+
+    <section class="dia" id="dia" aria-labelledby="dia-titulo" data-cena>
+  <h2 class="oculto" id="dia-titulo">Ao longo do dia</h2>
+  <div class="dia__preso">
+    <!-- uma hora por painel: o seguinte sobe do pé da tela por cima do anterior, preso à rolagem -->
+    <article class="dia__painel dia__painel--07">
+      <div class="dia__conteudo">
+        <span class="dia__hora" aria-hidden="true">07</span>
+        <div class="dia__texto">
+          <h3 class="dia__titulo"><span class="oculto">7 horas: </span>O primeiro espresso.</h3>
+          <p>A máquina já está quente quando a porta abre. Quem chega cedo leva o primeiro da manhã.</p>
+        </div>
+      </div>
+    </article>
+    <article class="dia__painel dia__painel--10">
+      <div class="dia__conteudo">
+        <span class="dia__hora" aria-hidden="true">10</span>
+        <div class="dia__texto">
+          <h3 class="dia__titulo"><span class="oculto">10 horas: </span>Café da manhã sem pressa.</h3>
+          <p>Pão na chapa, ovos mexidos e o bolo saindo do forno. A mesa é sua pelo tempo que quiser.</p>
+        </div>
+      </div>
+    </article>
+    <article class="dia__painel dia__painel--15">
+      <div class="dia__conteudo">
+        <span class="dia__hora" aria-hidden="true">15</span>
+        <div class="dia__texto">
+          <h3 class="dia__titulo"><span class="oculto">15 horas: </span>A pausa do bolo.</h3>
+          <p>Uma fatia de bolo de chocolate, um coado do dia e meia hora longe da tela.</p>
+        </div>
+      </div>
+    </article>
+    <article class="dia__painel dia__painel--18">
+      <div class="dia__conteudo">
+        <span class="dia__hora" aria-hidden="true">18</span>
+        <div class="dia__texto">
+          <h3 class="dia__titulo"><span class="oculto">18 horas: </span>O último coado.</h3>
+          <p>A luz baixa, a casa esvazia e o último café sai devagar. Amanhã, às sete, tem mais.</p>
+        </div>
+      </div>
+    </article>
+    <div class="dia__xicara" data-palco="dia" aria-hidden="true"></div>
+  </div>
+</section>
+
+
+    <section class="carta" id="cardapio" aria-labelledby="carta-titulo" data-cena data-teto>
+  <h2 class="oculto" id="carta-titulo">Cardápio</h2>
+
+  <!-- cena presa: a xícara de pé no meio, a lista em duas colunas em volta dela e as três categorias no pé. As três
+       listas moram no mesmo lugar, como as faces de prismas: cada linha é um prisma de três faces (uma por categoria)
+       que gira com a rolagem, em onda de cima para baixo (src/motion/carta.js). A categoria da vez enche de chocolate
+       de baixo para cima no pé, presa à rolagem, e cada uma leva até a sua face. A cena tem teto de velocidade
+       (data-teto): rolando depressa, as trocas andam no andamento delas e chegam depois da rolagem. -->
+  <div class="carta__preso">
+    <div class="carta__xicara" data-palco="carta" aria-hidden="true"></div>
+    <div class="carta__quadro">
+      <ul class="carta__lista" id="cafes" data-grupo="0" aria-label="Cafés">
+        <li class="carta__item"><span class="carta__nome">Espresso</span><span class="carta__preco">R$ 7</span><span class="carta__desc">Curto e encorpado, tirado na hora.</span></li>
+        <li class="carta__item"><span class="carta__nome">Coado do dia</span><span class="carta__preco">R$ 9</span><span class="carta__desc">O grão da semana, passado no pano.</span></li>
+        <li class="carta__item"><span class="carta__nome">Pingado</span><span class="carta__preco">R$ 8</span><span class="carta__desc">Café com um pingo de leite, no copo americano.</span></li>
+        <li class="carta__item"><span class="carta__nome">Cappuccino</span><span class="carta__preco">R$ 13</span><span class="carta__desc">Espresso, leite vaporizado e canela.</span></li>
+        <li class="carta__item"><span class="carta__nome">Mocha</span><span class="carta__preco">R$ 15</span><span class="carta__desc">Espresso, chocolate meio amargo e leite.</span></li>
+        <li class="carta__item"><span class="carta__nome">Flat white</span><span class="carta__preco">R$ 14</span><span class="carta__desc">Dose dupla e leite cremoso, espuma baixa.</span></li>
+      </ul>
+      <ul class="carta__lista" id="do-forno" data-grupo="1" aria-label="Do forno">
+        <li class="carta__item"><span class="carta__nome">Pão de queijo</span><span class="carta__preco">R$ 6</span><span class="carta__desc">Sai do forno de hora em hora.</span></li>
+        <li class="carta__item"><span class="carta__nome">Croissant</span><span class="carta__preco">R$ 12</span><span class="carta__desc">Na manteiga, assado toda manhã.</span></li>
+        <li class="carta__item"><span class="carta__nome">Bolo do dia</span><span class="carta__preco">R$ 11</span><span class="carta__desc">A fatia. Hoje, chocolate com calda.</span></li>
+        <li class="carta__item"><span class="carta__nome">Rolinho de canela</span><span class="carta__preco">R$ 13</span><span class="carta__desc">Massa macia e glacê de cream cheese.</span></li>
+        <li class="carta__item"><span class="carta__nome">Cookie</span><span class="carta__preco">R$ 9</span><span class="carta__desc">Crocante por fora, mole no meio.</span></li>
+        <li class="carta__item"><span class="carta__nome">Broa de milho</span><span class="carta__preco">R$ 7</span><span class="carta__desc">Com erva-doce, como a da avó.</span></li>
+      </ul>
+      <ul class="carta__lista" id="cafe-da-manha" data-grupo="2" aria-label="Café da manhã">
+        <li class="carta__item"><span class="carta__nome">Pão na chapa</span><span class="carta__preco">R$ 9</span><span class="carta__desc">Pão francês na manteiga, crocante.</span></li>
+        <li class="carta__item"><span class="carta__nome">Misto quente</span><span class="carta__preco">R$ 16</span><span class="carta__desc">Presunto e queijo, prensado na chapa.</span></li>
+        <li class="carta__item"><span class="carta__nome">Ovos com torrada</span><span class="carta__preco">R$ 18</span><span class="carta__desc">Mexidos ou estrelados, como preferir.</span></li>
+        <li class="carta__item"><span class="carta__nome">Iogurte com frutas</span><span class="carta__preco">R$ 16</span><span class="carta__desc">Frutas da estação, granola e mel.</span></li>
+        <li class="carta__item"><span class="carta__nome">Suco de laranja</span><span class="carta__preco">R$ 10</span><span class="carta__desc">Espremido na hora, sem açúcar.</span></li>
+        <li class="carta__item"><span class="carta__nome">Mesa da Coado</span><span class="carta__preco">R$ 42</span><span class="carta__desc">Pão na chapa, ovos, frutas, suco e café.</span></li>
+      </ul>
+    </div>
+    <nav class="carta__abas" aria-label="Categorias do cardápio">
+      <a class="carta__aba" href="#cafes" data-aba="0" aria-current="true">Cafés<span class="carta__cheia" aria-hidden="true">Cafés</span></a>
+      <a class="carta__aba" href="#do-forno" data-aba="1">Do forno<span class="carta__cheia" aria-hidden="true">Do forno</span></a>
+      <a class="carta__aba" href="#cafe-da-manha" data-aba="2">Café da manhã<span class="carta__cheia" aria-hidden="true">Café da manhã</span></a>
+    </nav>
+  </div>
+
+  <!-- o café da manhã de cada categoria no ar em volta da xícara (src/motion/ar.js): duas camadas presas à tela, uma
+       por baixo do canvas da xícara (as de longe) e outra por cima. Na troca de categoria, presas à rolagem, as peças
+       da anterior sobem e saem pelo alto e as da seguinte sobem do pé da tela até o lugar, as de perto mais depressa -->
+  <div class="carta__ares" aria-hidden="true">
+    <div class="carta__ar carta__ar--atras">
+      <img class="peca c0-grao-a" data-grupo="0" data-z="0.55" data-src="/cafe/grao-a-longe.webp" alt="" decoding="async">
+      <img class="peca c0-acucar-a" data-grupo="0" data-z="0.65" data-src="/cafe/acucar-a-longe.webp" alt="" decoding="async">
+      <img class="peca c0-canela-longe" data-grupo="0" data-z="0.6" data-src="/cafe/canela-b-longe.webp" alt="" decoding="async">
+      <img class="peca c0-grao-d" data-grupo="0" data-z="0.6" data-src="/cafe/grao-d-longe.webp" alt="" decoding="async">
+      <img class="peca c1-pao-a" data-grupo="1" data-z="0.8" data-src="/cafe/pao-a.webp" data-srcset="/cafe/m/pao-a.webp 290w, /cafe/pao-a.webp 420w" sizes="(max-aspect-ratio: 3/4) 9.4vw, 4.9vw" alt="" decoding="async">
+      <img class="peca c2-morango-longe" data-grupo="2" data-z="0.6" data-src="/cafe/morango-longe.webp" alt="" decoding="async">
+      <img class="peca c2-laranja-longe" data-grupo="2" data-z="0.65" data-src="/cafe/laranja-longe.webp" alt="" decoding="async">
+    </div>
+    <div class="carta__ar carta__ar--frente">
+      <img class="peca c0-canela-a" data-grupo="0" data-z="1.25" data-src="/cafe/canela-a.webp" data-srcset="/cafe/m/canela-a.webp 280w, /cafe/canela-a.webp 420w" sizes="(max-aspect-ratio: 3/4) 19.6vw, 10.2vw" alt="" decoding="async">
+      <img class="peca c0-chocolate" data-grupo="0" data-z="1.15" data-src="/cafe/chocolate.webp" data-srcset="/cafe/m/chocolate.webp 180w, /cafe/chocolate.webp 280w" sizes="(max-aspect-ratio: 3/4) 12.8vw, 6.7vw" alt="" decoding="async">
+      <img class="peca c0-canela-b" data-grupo="0" data-z="1.3" data-src="/cafe/canela-b.webp" data-srcset="/cafe/m/canela-b.webp 270w, /cafe/canela-b.webp 420w" sizes="(max-aspect-ratio: 3/4) 18.8vw, 9.8vw" alt="" decoding="async">
+      <img class="peca c0-grao-c" data-grupo="0" data-z="1.35" data-src="/cafe/grao-c.webp" alt="" decoding="async">
+      <img class="peca c0-grao-b" data-grupo="0" data-z="0.95" data-src="/cafe/grao-b.webp" alt="" decoding="async">
+      <img class="peca c0-acucar-b" data-grupo="0" data-z="1" data-src="/cafe/acucar-b.webp" alt="" decoding="async">
+
+      <img class="peca c1-croissant" data-grupo="1" data-z="1.3" data-src="/cafe/croissant.webp" data-srcset="/cafe/m/croissant.webp 720w, /cafe/croissant.webp 900w" sizes="(max-aspect-ratio: 3/4) 25.6vw, 13.3vw" alt="" decoding="async">
+      <img class="peca c1-rolinho" data-grupo="1" data-z="1.15" data-src="/cafe/rolinho.webp" data-srcset="/cafe/m/rolinho.webp 240w, /cafe/rolinho.webp 400w" sizes="(max-aspect-ratio: 3/4) 16.7vw, 8.7vw" alt="" decoding="async">
+      <img class="peca c1-bolo" data-grupo="1" data-z="1.2" data-src="/cafe/bolo.webp" data-srcset="/cafe/m/bolo.webp 470w, /cafe/bolo.webp 760w" sizes="(max-aspect-ratio: 3/4) 18.8vw, 9.8vw" alt="" decoding="async">
+      <img class="peca c1-cookie" data-grupo="1" data-z="1.25" data-src="/cafe/cookie.webp" data-srcset="/cafe/m/cookie.webp 230w, /cafe/cookie.webp 400w" sizes="(max-aspect-ratio: 3/4) 16.2vw, 8.4vw" alt="" decoding="async">
+      <img class="peca c1-farelo" data-grupo="1" data-z="1.35" data-src="/cafe/cookie-farelo.webp" alt="" decoding="async">
+      <img class="peca c1-pao-b" data-grupo="1" data-z="1" data-src="/cafe/pao-b.webp" data-srcset="/cafe/m/pao-b.webp 275w, /cafe/pao-b.webp 480w" sizes="(max-aspect-ratio: 3/4) 9.8vw, 5.1vw" alt="" decoding="async">
+
+      <img class="peca c2-pao-na-chapa" data-grupo="2" data-z="1.25" data-src="/cafe/pao-na-chapa.webp" data-srcset="/cafe/m/pao-na-chapa.webp 330w, /cafe/pao-na-chapa.webp 520w" sizes="(max-aspect-ratio: 3/4) 23.1vw, 12vw" alt="" decoding="async">
+      <img class="peca c2-ovo" data-grupo="2" data-z="1.15" data-src="/cafe/ovo.webp" data-srcset="/cafe/m/ovo.webp 260w, /cafe/ovo.webp 420w" sizes="(max-aspect-ratio: 3/4) 17.9vw, 9.3vw" alt="" decoding="async">
+      <img class="peca c2-misto" data-grupo="2" data-z="1.2" data-src="/cafe/misto.webp" data-srcset="/cafe/m/misto.webp 280w, /cafe/misto.webp 460w" sizes="(max-aspect-ratio: 3/4) 19.6vw, 10.2vw" alt="" decoding="async">
+      <img class="peca c2-morango" data-grupo="2" data-z="1.3" data-src="/cafe/morango.webp" alt="" decoding="async">
+      <img class="peca c2-morango-meio" data-grupo="2" data-z="1" data-src="/cafe/morango-meio.webp" alt="" decoding="async">
+      <img class="peca c2-laranja" data-grupo="2" data-z="1.35" data-src="/cafe/laranja.webp" alt="" decoding="async">
+    </div>
+  </div>
+</section>
+
+
+    <section class="casa" id="casa" aria-labelledby="casa-titulo">
+  <h2 class="oculto" id="casa-titulo">A casa</h2>
+
+  <!-- o quadro da marca em grade: o logo no creme e os dois frequentadores no chocolate, ao lado da foto larga do copo
+       e do saquinho do croissant. Cada foto mexe só dentro da moldura, presa à rolagem (src/motion/paralaxe.js). -->
+  <div class="casa__grade">
+    <div class="casa__painel casa__painel--logo">
+      <p class="casa__logo">
+        <span class="casa__nome">Coado &amp; Co.</span>
+        <span class="casa__linha"><span>Café &amp;</span> <span>café da manhã</span></span>
+      </p>
+    </div>
+    <div class="casa__painel casa__painel--mascotes" aria-hidden="true">
+      <img class="casa__mascote casa__mascote--ela" src="./marca/ela-adesivo.svg" alt="" width="1756" height="2547" decoding="async" loading="lazy" draggable="false">
+      <img class="casa__mascote casa__mascote--ele" src="./marca/ele-adesivo.svg" alt="" width="2045" height="2480" decoding="async" loading="lazy" draggable="false">
+    </div>
+    <figure class="foto casa__foto" data-paralaxe>
+      <img srcset="casa/maos-820.webp 820w, casa/maos-1536.webp 1536w" sizes="(max-aspect-ratio: 3/4) 166vw, 90vw"
+        src="./casa/maos-1536.webp" width="1536" height="1024" loading="lazy" decoding="async"
+        alt="Mãos segurando o copo da Coado numa mesa de madeira, ao lado do croissant no saquinho chocolate estampado">
+    </figure>
+  </div>
+</section>
+
+
+    <section class="adesivos" aria-label="Adesivos da Coado &amp; Co.">
+  <!-- a folha de adesivos da marca numa faixa chocolate: dá para arrastar e jogar, e eles deslizam, giram e batem uns
+       nos outros (src/motion/adesivos.js). Parados, ficam onde estão; nada anda sozinho nem com a rolagem. -->
+  <div class="adesivos__faixa" data-adesivos>
+    <button class="adesivo adesivo--selo" type="button" aria-label="Adesivo do selo da Coado &amp; Co.">
+      <svg class="adesivo__selo" viewBox="0 0 200 250" aria-hidden="true">
+        <defs>
+          <path id="selo-cima" d="M 26,125 a 74,98 0 1,1 148,0" />
+          <path id="selo-baixo" d="M 13,125 a 87,111 0 0,0 174,0" />
+        </defs>
+        <ellipse cx="100" cy="125" rx="99" ry="124" fill="#F1E6C9" />
+        <ellipse cx="100" cy="125" rx="62" ry="84" fill="#4A2514" />
+        <ellipse cx="100" cy="125" rx="55" ry="77" fill="none" stroke="#F1E6C9" stroke-width="2.4" />
+        <text class="adesivo__selo-texto" fill="#4A2514" font-size="21" letter-spacing="4"><textPath href="#selo-cima" startOffset="50%" text-anchor="middle">HAZEL</textPath></text>
+        <text class="adesivo__selo-texto" fill="#4A2514" font-size="12.5" letter-spacing="1.6"><textPath href="#selo-baixo" startOffset="50%" text-anchor="middle">CAFÉ &amp; CAFÉ DA MANHÃ</textPath></text>
+        <text class="adesivo__selo-h" x="100" y="157" fill="#F1E6C9" font-size="92" text-anchor="middle">H</text>
+      </svg>
+    </button>
+    <button class="adesivo adesivo--croissant" type="button" aria-label="Adesivo do croissant"><img src="./adesivos/croissant-adesivo.svg" alt="" width="1146" height="817" loading="lazy" decoding="async" draggable="false"></button>
+    <button class="adesivo adesivo--ela" type="button" aria-label="Adesivo da frequentadora"><img src="./marca/ela-adesivo.svg" alt="" width="1756" height="2547" loading="lazy" decoding="async" draggable="false"></button>
+    <button class="adesivo adesivo--graos" type="button" aria-label="Adesivo dos grãos de café"><img src="./adesivos/graos-adesivo.svg" alt="" width="1039" height="806" loading="lazy" decoding="async" draggable="false"></button>
+    <button class="adesivo adesivo--bolo" type="button" aria-label="Adesivo da fatia de bolo"><img src="./adesivos/bolo-adesivo.svg" alt="" width="1009" height="875" loading="lazy" decoding="async" draggable="false"></button>
+    <button class="adesivo adesivo--coador" type="button" aria-label="Adesivo do coador"><img src="./adesivos/coador-adesivo.svg" alt="" width="877" height="1016" loading="lazy" decoding="async" draggable="false"></button>
+    <button class="adesivo adesivo--pao" type="button" aria-label="Adesivo do pão de queijo"><img src="./adesivos/pao-de-queijo-adesivo.svg" alt="" width="916" height="821" loading="lazy" decoding="async" draggable="false"></button>
+    <button class="adesivo adesivo--ele" type="button" aria-label="Adesivo do barista"><img src="./marca/ele-adesivo.svg" alt="" width="2045" height="2480" loading="lazy" decoding="async" draggable="false"></button>
+    <button class="adesivo adesivo--cappuccino" type="button" aria-label="Adesivo do cappuccino"><img src="./adesivos/cappuccino-adesivo.svg" alt="" width="1113" height="972" loading="lazy" decoding="async" draggable="false"></button>
+    <button class="adesivo adesivo--leite" type="button" aria-label="Adesivo da garrafinha de leite"><img src="./adesivos/leite-adesivo.svg" alt="" width="571" height="1025" loading="lazy" decoding="async" draggable="false"></button>
+    <button class="adesivo adesivo--torrada" type="button" aria-label="Adesivo da torrada"><img src="./adesivos/torrada-adesivo.svg" alt="" width="1000" height="902" loading="lazy" decoding="async" draggable="false"></button>
+    <button class="adesivo adesivo--pacote" type="button" aria-label="Adesivo do pacote de café"><img src="./adesivos/pacote-adesivo.svg" alt="" width="1047" height="989" loading="lazy" decoding="async" draggable="false"></button>
+  </div>
+</section>
+
+
+    <section class="levar" id="levar" aria-labelledby="levar-titulo">
+  <div class="levar__topo">
+    <h2 class="levar__titulo" id="levar-titulo">Para levar, do jeito de sempre.</h2>
+    <p class="levar__texto">Copo com tampa, saquinho do pão e suporte para dois. Pede no balcão ou pelo WhatsApp e passa só
+      para pegar.</p>
+  </div>
+  <!-- as três aplicações da marca: a camiseta do balcão, a sacola e o suporte de copos; cada foto mexe só dentro da
+       moldura, presa à rolagem -->
+  <div class="levar__fotos">
+    <figure class="foto levar__foto" data-paralaxe>
+      <img srcset="casa/barista-600.webp 600w, casa/barista-900.webp 900w" sizes="(max-aspect-ratio: 3/4) 93vw, 36vw"
+        src="./casa/barista-900.webp" width="900" height="1125" loading="lazy" decoding="async"
+        alt="A barista de costas no balcão, com a camiseta chocolate estampada com o nome e os dois frequentadores">
+    </figure>
+    <figure class="foto levar__foto" data-paralaxe>
+      <img srcset="casa/sacola-600.webp 600w, casa/sacola-900.webp 900w" sizes="(max-aspect-ratio: 3/4) 93vw, 36vw"
+        src="./casa/sacola-900.webp" width="900" height="1125" loading="lazy" decoding="async"
+        alt="A sacola de papel chocolate da Coado na mesa, ao lado de um cappuccino e de um pão de queijo">
+    </figure>
+    <figure class="foto levar__foto" data-paralaxe>
+      <img srcset="casa/suporte-600.webp 600w, casa/suporte-900.webp 900w" sizes="(max-aspect-ratio: 3/4) 93vw, 36vw"
+        src="./casa/suporte-900.webp" width="900" height="1125" loading="lazy" decoding="async"
+        alt="Dois copos da Coado no suporte de papel, no balcão perto da porta">
+    </figure>
+  </div>
+</section>
+
+
+    <section class="visite" id="visite" aria-labelledby="visite-titulo">
+  <!-- a foto larga do salão, com o cartão creme no pé: endereço, horários, como chegar e WhatsApp. A foto mexe só
+       dentro da moldura, presa à rolagem. -->
+  <div class="visite__quadro">
+    <figure class="foto visite__foto" data-paralaxe>
+      <img srcset="casa/balcao-960.webp 960w, casa/balcao-1672.webp 1672w" sizes="(max-aspect-ratio: 3/4) 240vw, 118vw"
+        src="./casa/balcao-1672.webp" width="1672" height="941" loading="lazy" decoding="async"
+        alt="O salão da Coado &amp; Co.: o balcão com a vitrine de pães, a parede com o nome e os dois frequentadores desenhados">
+    </figure>
+    <div class="visite__cartao">
+      <h2 class="visite__titulo" id="visite-titulo">Passa para um café.</h2>
+      <div class="visite__dados">
+        <p class="visite__endereco">Rua das Amendoeiras, 214<br>Portão verde, do lado da banca</p>
+        <dl class="visite__horas">
+          <div><dt>Segunda a sexta</dt><dd>7h às 19h</dd></div>
+          <div><dt>Sábado e domingo</dt><dd>8h às 14h</dd></div>
+        </dl>
+      </div>
+      <div class="visite__botoes">
+        <a class="botao" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+das+Amendoeiras+214" target="_blank" rel="noopener">Como chegar</a>
+        <a class="botao botao--linha" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <section class="frase" aria-labelledby="frase-titulo" data-cena>
+  <!-- a xícara chega com a página por este ponto e fica parada na altura em que vai pousar no pires do rodapé; a frase
+       passa por ela como página, e as duas linhas se afastam enquanto ela está entre elas (src/motion/frase.js) -->
+  <div class="frase__xicara" data-palco="frase" aria-hidden="true"></div>
+  <h2 class="frase__texto" id="frase-titulo">
+    <span class="frase__linha">Aqui todo mundo</span>
+    <span class="frase__linha">se conhece.</span>
+  </h2>
+</section>
+
+  </main>
+
+  <footer class="rodape" id="rodape">
+  <div class="rodape__topo">
+    <h2 class="rodape__titulo">Até amanhã,<br>na Coado.</h2>
+    <nav class="rodape__links" aria-label="Contato">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#visite">Como chegar</a>
+    </nav>
+  </div>
+  <!-- o nome gigante saindo pelo pé da tela e, no vão dele, a xícara pousada no pires (no canvas) -->
+  <p class="rodape__nome" aria-hidden="true">Coado</p>
+  <div class="rodape__xicara" data-palco="rodape" aria-hidden="true"></div>
+</footer>
+
+
+  <canvas class="palco" aria-hidden="true"></canvas>
+<!-- selo FLK! Studios: projeto conceito -->
+<a href="https://flkstudios.com.br/flki-portfolio.html" id="flk-selo" aria-label="Projeto conceito da FLK! Studios. Ver portfólio"
+ style="position:fixed;left:12px;bottom:12px;z-index:2147483647;display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 10px;background:#111112;color:#fff;border:2px solid #D2FF00;border-radius:999px;box-shadow:3px 3px 0 #D2FF00;font:700 11px/1 ui-monospace,'Space Mono',SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-decoration:none;text-transform:uppercase;opacity:.92">
+ <span style="color:#D2FF00">FLK!</span><span>projeto conceito</span></a>
+
+</body>
+</html>

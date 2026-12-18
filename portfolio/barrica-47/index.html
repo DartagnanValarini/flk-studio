@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Barrica 47 · cerveja artesanal</title>
+    <meta name="description" content="Barrica 47 é uma cerveja artesanal feita com ingredientes naturais. Conheça os sabores, a história e onde encontrar." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <!-- no dev do Vite o CSS entra pelo JS: o body espera escondido até src/estilo.js (ou 6 s; sem JS, o <noscript>) -->
+    <style>html{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#000}html:not(.com-estilo) body{visibility:hidden;animation:0s 6s forwards mostra}@keyframes mostra{to{visibility:visible}}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}</style>
+    <noscript><style>body{animation:none;visibility:visible!important}</style></noscript>
+    <script>document.documentElement.classList.add('js'); if (matchMedia('(hover: none)').matches) document.documentElement.classList.add('toque');</script>
+    <script type="module" crossorigin src="./assets/index-BTGpgtZV.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DS7bFNUm.css">
+  </head>
+  <body>
+    <div class="barra" data-barra aria-hidden="true"><i></i></div>
+    <header class="nav" data-nav>
+  <a class="nav__marca" href="#inicio" aria-label="Barrica 47, voltar ao início">
+    <i class="sol" aria-hidden="true"></i><span>Barrica 47</span>
+  </a>
+
+  <nav class="nav__links" aria-label="Seções">
+    <a class="link" href="#sabores"><span>Sabores</span></a>
+    <a class="link" href="#historia"><span>História</span></a>
+    <a class="link" href="#processo"><span>Processo</span></a>
+    <a class="link" href="#onde-encontrar"><span>Onde encontrar</span></a>
+  </nav>
+
+  <div class="nav__acoes">
+    <div class="idioma" data-idioma>
+      <button class="idioma__botao" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma: português">
+        <span data-idioma-atual>PT</span>
+        <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>
+      </button>
+      <ul class="idioma__lista" role="listbox" aria-label="Idioma">
+        <li role="option" aria-selected="true" data-valor="PT" tabindex="-1">Português</li>
+        <li role="option" aria-selected="false" data-valor="EN" tabindex="-1">English</li>
+        <li role="option" aria-selected="false" data-valor="ES" tabindex="-1">Español</li>
+      </ul>
+    </div>
+    <a class="botao" href="#onde-encontrar"><i aria-hidden="true"></i><span>Comprar</span></a>
+    <button class="nav__abre" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <i></i><i></i>
+    </button>
+  </div>
+</header>
+
+<!-- menu do celular: tela cheia, links grandes -->
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="menu__links" aria-label="Seções">
+    <a href="#sabores"><span>Sabores</span></a>
+    <a href="#historia"><span>História</span></a>
+    <a href="#processo"><span>Processo</span></a>
+    <a href="#onde-encontrar"><span>Onde encontrar</span></a>
+  </nav>
+  <a class="botao botao--cheio" href="#onde-encontrar"><i aria-hidden="true"></i><span>Comprar</span></a>
+</div>
+
+    <main>
+      <!-- palco do topo: uma seção alta com o filme preso na tela (sticky). A intro (gota → lata) toca uma vez ao abrir e para
+     no último quadro, que é o hero. Rolando, o clipe 2 (as outras duas latas nascem da água) segue a rolagem quadro a
+     quadro até as três latas; os textos entram e saem por marcos, por tempo. -->
+<section class="palco" id="inicio" data-palco>
+  <div class="hero" data-hero data-estado="hero">
+    <div class="hero__filme" aria-hidden="true">
+      <img class="hero__quadro" data-quadro alt="" width="1920" height="1080" decoding="async" />
+      <video class="hero__video" data-video muted playsinline preload="auto" disablepictureinpicture></video>
+      <!-- clipe 2 em quadros; no celular, recorte quadrado mais largo que o da intro -->
+      <div class="hero__largo" data-largo>
+        <img class="hero__sabores-quadro" data-sabores-quadro alt="" width="1920" height="1080" decoding="async" />
+        <canvas class="hero__sabores" data-sabores-tela></canvas>
+      </div>
+    </div>
+
+    <!-- duas metades de largura igual; a lata fica no miolo e as palavras saem de trás dela -->
+    <h1 class="titulo" aria-label="Beyond flavor">
+      <span class="metade metade--esq" aria-hidden="true"><span data-entra="titulo">Beyond</span></span>
+      <span class="metade metade--dir" aria-hidden="true"><span data-entra="titulo">Flavor</span></span>
+    </h1>
+
+    <p class="hero__lema">
+      <i class="fio" data-entra="fio" aria-hidden="true"></i>
+      <span class="linhas">
+        <span class="linha"><span data-entra="linha">Tempo de barril</span></span>
+        <span class="linha"><span data-entra="linha">em cada gole</span></span>
+      </span>
+    </p>
+
+    <div class="hero__lado">
+      <p class="linhas hero__apoio">
+        <span class="linha"><span data-entra="linha">Ingredientes naturais.</span></span>
+        <span class="linha"><span data-entra="linha">Sabores autênticos.</span></span>
+        <span class="linha"><span data-entra="linha">Uma nova experiência.</span></span>
+      </p>
+    </div>
+
+    <!-- sabores: as três latas paradas; cada uma é um botão (hover apaga as outras) com o nome embaixo -->
+    <div class="sabores" id="sabores" data-sabores aria-label="Sabores">
+      <div class="sabores__veus" aria-hidden="true">
+        <i class="sabores__veu" data-veu="entardecer" style="--x: -349"></i>
+        <i class="sabores__veu" data-veu="sol" style="--x: 4"></i>
+        <i class="sabores__veu" data-veu="lua" style="--x: 351"></i>
+      </div>
+      <button class="lata" type="button" data-sabor="entardecer" style="--x: -349" aria-pressed="false">
+        <span class="lata__nome linha"><span data-entra-sabores>Entardecer</span></span>
+        <span class="lata__estilo linha"><span data-entra-sabores>IPA<i> · </i><b>6,2%</b></span></span>
+      </button>
+      <button class="lata" type="button" data-sabor="sol" style="--x: 4" aria-pressed="false">
+        <span class="lata__nome linha"><span data-entra-sabores>Sol</span></span>
+        <span class="lata__estilo linha"><span data-entra-sabores>Lager de arroz<i> · </i><b>4,8%</b></span></span>
+      </button>
+      <button class="lata" type="button" data-sabor="lua" style="--x: 351" aria-pressed="false">
+        <span class="lata__nome linha"><span data-entra-sabores>Lua</span></span>
+        <span class="lata__estilo linha"><span data-entra-sabores>Black lager<i> · </i><b>5,4%</b></span></span>
+      </button>
+
+      <p class="hero__lema sabores__lema">
+        <span class="linhas">
+          <span class="linha"><span data-entra-sabores>Uma luz para</span></span>
+          <span class="linha"><span data-entra-sabores>cada hora do dia</span></span>
+        </span>
+      </p>
+      <div class="hero__lado sabores__lado">
+        <a class="seta" href="#detalhe" data-sabores-seta>
+          <span class="seta__circulo" aria-hidden="true">
+            <svg class="seta__anel" viewBox="0 0 76 76"><circle cx="38" cy="38" r="37" pathLength="1000" /></svg>
+            <i class="seta__sol"></i>
+            <svg class="seta__ponta" viewBox="0 0 18 12"><path d="M0 6h16M11 1l5 5-5 5" /></svg>
+          </span>
+          <span class="linhas">
+            <span class="linha"><span data-entra-sabores>Conheça</span></span>
+            <span class="linha"><span data-entra-sabores>cada sabor</span></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <!-- cada sabor: a mesma lata num mundo diferente, uma tela por sabor.
+     A foto acompanha a rolagem (paralaxe); o texto entra por marco quando a tela chega. -->
+<section class="detalhe" id="detalhe" aria-label="Os sabores">
+  <article class="sabor" id="sabor-sol" data-revela-grupo>
+    <figure class="sabor__foto" aria-hidden="true">
+      <img src="./img/sabor-sol.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" data-paralaxe />
+    </figure>
+    <div class="sabor__texto">
+      <p class="sabor__estilo linha"><span data-revela>Lager de arroz</span></p>
+      <p class="sabor__frase linhas">
+        <span class="linha"><span data-revela>Leve e seca, com arroz polido</span></span>
+        <span class="linha"><span data-revela>e um amargor que some rápido.</span></span>
+      </p>
+    </div>
+    <div class="sabor__ficha">
+      <p class="linha"><span data-revela>4,8% · 18 IBU · 473 ml</span></p>
+      <a class="botao" href="#onde-encontrar" data-revela-botao><i aria-hidden="true"></i><span>Comprar</span></a>
+    </div>
+    <h2 class="sabor__nome"><span class="linha"><span data-revela>Sol</span></span></h2>
+  </article>
+
+  <article class="sabor" id="sabor-entardecer" data-revela-grupo>
+    <figure class="sabor__foto" aria-hidden="true">
+      <img src="./img/sabor-entardecer.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" data-paralaxe />
+    </figure>
+    <div class="sabor__texto">
+      <p class="sabor__estilo linha"><span data-revela>IPA</span></p>
+      <p class="sabor__frase linhas">
+        <span class="linha"><span data-revela>Lúpulo em camadas, casca de laranja</span></span>
+        <span class="linha"><span data-revela>e um fim resinoso que fica.</span></span>
+      </p>
+    </div>
+    <div class="sabor__ficha">
+      <p class="linha"><span data-revela>6,2% · 55 IBU · 473 ml</span></p>
+      <a class="botao" href="#onde-encontrar" data-revela-botao><i aria-hidden="true"></i><span>Comprar</span></a>
+    </div>
+    <h2 class="sabor__nome"><span class="linha"><span data-revela>Entardecer</span></span></h2>
+  </article>
+
+  <article class="sabor" id="sabor-lua" data-revela-grupo>
+    <figure class="sabor__foto" aria-hidden="true">
+      <img src="./img/sabor-lua.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" data-paralaxe />
+    </figure>
+    <div class="sabor__texto">
+      <p class="sabor__estilo linha"><span data-revela>Black lager</span></p>
+      <p class="sabor__frase linhas">
+        <span class="linha"><span data-revela>Malte tostado e café frio</span></span>
+        <span class="linha"><span data-revela>num corpo que não pesa.</span></span>
+      </p>
+    </div>
+    <div class="sabor__ficha">
+      <p class="linha"><span data-revela>5,4% · 25 IBU · 473 ml</span></p>
+      <a class="botao" href="#onde-encontrar" data-revela-botao><i aria-hidden="true"></i><span>Comprar</span></a>
+    </div>
+    <h2 class="sabor__nome"><span class="linha"><span data-revela>Lua</span></span></h2>
+  </article>
+</section>
+
+      <!-- história: uma frase grande que acende linha a linha quando chega, e uma foto
+     larga com paralaxe. Sem rótulo, sem lista: a frase e a imagem. -->
+<section class="historia" id="historia" aria-label="História">
+  <div class="historia__frase" data-revela-grupo data-acende>
+    <p class="linhas">
+      <span class="linha"><span data-revela>Barrica 47 era o número</span></span>
+      <span class="linha"><span data-revela>do nosso primeiro barril.</span></span>
+      <span class="linha"><span data-revela>Fazemos cerveja do jeito dele:</span></span>
+      <span class="linha"><span data-revela>devagar, com poucos</span></span>
+      <span class="linha"><span data-revela>ingredientes e atenção</span></span>
+      <span class="linha"><span data-revela>a cada um.</span></span>
+    </p>
+  </div>
+  <figure class="historia__foto" data-revela-grupo>
+    <div class="historia__moldura" aria-hidden="true">
+      <img src="./img/historia.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" data-paralaxe />
+    </div>
+    <figcaption class="linhas">
+      <span class="linha"><span data-revela>Cada lote passa pelas mãos</span></span>
+      <span class="linha"><span data-revela>de quem o começou.</span></span>
+    </figcaption>
+  </figure>
+</section>
+
+      <!-- processo: os quatro ingredientes num trilho que anda de lado com a rolagem vertical. Scroll lateral comum, sem travar por foto; os textos andam com a foto. -->
+<section class="processo" id="processo" aria-label="Processo" data-trilho>
+  <div class="processo__palco">
+    <div class="processo__trilho" data-trilho-faixa>
+      <div class="processo__abre" data-revela-grupo>
+        <h2 class="linhas">
+          <span class="linha"><span data-revela>Quatro ingredientes.</span></span>
+          <span class="linha"><span data-revela>Nenhum atalho.</span></span>
+        </h2>
+        <p class="linhas">
+          <span class="linha"><span data-revela>Seis semanas entre a água</span></span>
+          <span class="linha"><span data-revela>e a lata.</span></span>
+        </p>
+      </div>
+      <figure class="passo passo--agua">
+        <div class="passo__foto"><img src="./img/processo-agua.webp" alt="Gota de água caindo em água parada" width="1024" height="1536" loading="lazy" decoding="async" /></div>
+        <figcaption><b>Água</b><span>Mole e filtrada em carvão, como a das fontes vulcânicas.</span></figcaption>
+      </figure>
+      <figure class="passo">
+        <div class="passo__foto"><img src="./img/processo-arroz.webp" alt="Grãos de arroz polido sobre pedra escura" width="1024" height="1536" loading="lazy" decoding="async" /></div>
+        <figcaption><b>Arroz</b><span>Polido, deixa o corpo leve e o fim seco.</span></figcaption>
+      </figure>
+      <figure class="passo">
+        <div class="passo__foto"><img src="./img/processo-lupulo.webp" alt="Flores de lúpulo verde com orvalho" width="1024" height="1536" loading="lazy" decoding="async" /></div>
+        <figcaption><b>Lúpulo</b><span>Fresco, colhido no ponto e usado no mesmo mês.</span></figcaption>
+      </figure>
+      <figure class="passo">
+        <div class="passo__foto"><img src="./img/processo-fermentacao.webp" alt="Cerveja dourada com bolhas subindo" width="1024" height="1536" loading="lazy" decoding="async" /></div>
+        <figcaption><b>Fermentação</b><span>Fria e lenta, por seis semanas.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+      <!-- onde encontrar: as três latas num balcão à noite e um card de vidro com a busca por CEP. Os resultados são exemplo: a template não sabe onde o cliente
+     vende; sem nome de cidade. -->
+<section class="onde" id="onde-encontrar" aria-labelledby="onde-titulo">
+  <figure class="onde__foto" aria-hidden="true">
+    <img src="./img/onde.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" data-paralaxe />
+  </figure>
+  <div class="onde__card" data-revela-grupo>
+    <h2 id="onde-titulo" class="linhas">
+      <span class="linha"><span data-revela>Onde encontrar</span></span>
+    </h2>
+    <p class="onde__apoio linhas">
+      <span class="linha"><span data-revela>Bares, empórios e entrega em casa.</span></span>
+    </p>
+    <form class="busca" data-busca novalidate>
+      <label class="busca__campo">
+        <span class="busca__rotulo">Seu CEP</span>
+        <input name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" aria-describedby="busca-aviso" />
+      </label>
+      <button class="botao botao--cheio busca__ir" type="submit"><i aria-hidden="true"></i><span>Buscar</span></button>
+      <p class="busca__aviso" id="busca-aviso" role="status" aria-live="polite"></p>
+    </form>
+    <ul class="locais" data-locais hidden>
+      <li><b>Empório Lanterna</b><span>Empório · 1,2 km</span><a class="link" href="#onde-encontrar"><span>Ver rota</span></a></li>
+      <li><b>Bar Maré Alta</b><span>Bar · 2,8 km</span><a class="link" href="#onde-encontrar"><span>Ver rota</span></a></li>
+      <li><b>Entrega Barrica 47</b><span>Em casa · até 2 dias</span><a class="link" href="#onde-encontrar"><span>Pedir</span></a></li>
+    </ul>
+  </div>
+</section>
+
+    </main>
+    <!-- rodapé: AKARI gigante em prata, cortado na base, com os links e o aviso legal -->
+<footer class="rodape" data-revela-grupo>
+  <div class="rodape__topo">
+    <nav class="rodape__links" aria-label="Seções">
+      <a class="link" href="#sabores"><span>Sabores</span></a>
+      <a class="link" href="#historia"><span>História</span></a>
+      <a class="link" href="#processo"><span>Processo</span></a>
+      <a class="link" href="#onde-encontrar"><span>Onde encontrar</span></a>
+    </nav>
+    <div class="rodape__contato">
+      <a class="link" href="mailto:contato@barrica47.example"><span>contato@barrica47.example</span></a>
+      <a class="link" href="https://instagram.com/" rel="noopener" target="_blank"><span>Instagram</span></a>
+    </div>
+    <a class="botao" href="#inicio"><i aria-hidden="true"></i><span>Voltar ao topo</span></a>
+  </div>
+  <p class="rodape__aviso">Beba com moderação. Venda proibida para menores de 18 anos.</p>
+  <p class="rodape__legal"><span>© 2026 Barrica 47</span><span>Tempo de barril em cada gole</span></p>
+  <p class="rodape__marca" aria-hidden="true"><span data-revela-marca>Barrica 47</span></p>
+</footer>
+
+  <!-- selo FLK! Studios: projeto conceito -->
+<a href="https://flkstudios.com.br/flki-portfolio.html" id="flk-selo" aria-label="Projeto conceito da FLK! Studios. Ver portfólio"
+ style="position:fixed;left:12px;bottom:12px;z-index:2147483647;display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 10px;background:#111112;color:#fff;border:2px solid #D2FF00;border-radius:999px;box-shadow:3px 3px 0 #D2FF00;font:700 11px/1 ui-monospace,'Space Mono',SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-decoration:none;text-transform:uppercase;opacity:.92">
+ <span style="color:#D2FF00">FLK!</span><span>projeto conceito</span></a>
+
+</body>
+</html>
