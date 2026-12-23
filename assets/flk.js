@@ -87,9 +87,21 @@
     };
     if (email) dados._replyto = email;
 
+    // Plano B: o mesmo pedido, pronto para mandar pelo WhatsApp
+    var texto = ['Oi! Quero um orçamento de site.', 'Nome: ' + nome];
+    if (v('negocio')) texto.push('Negócio: ' + v('negocio'));
+    if (quer.length) texto.push('Preciso de: ' + quer.join(', '));
+    if (email) texto.push('E-mail: ' + email);
+    if (v('msg')) texto.push(v('msg'));
+    document.getElementById('reserva').href = 'https://wa.me/5511975420333?text=' + encodeURIComponent(texto.join('\n'));
+
+    var planoB = function () { falha.hidden = false; botao.disabled = false; botao.textContent = rotulo; };
     falha.hidden = true;
     botao.disabled = true;
     botao.textContent = 'Enviando...';
+    // O FormSubmit às vezes não responde: depois de 10 s oferece o WhatsApp,
+    // sem cancelar o envio, que ainda pode chegar.
+    var relogio = setTimeout(planoB, 10000);
     fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -99,15 +111,14 @@
         if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'falha no envio');
       });
     }).then(function () {
+      clearTimeout(relogio);
       form.hidden = true;
       var ok = document.getElementById('ok');
       ok.hidden = false;
       ok.focus();
-    }).catch(function () {
-      falha.hidden = false;
-    }).finally(function () {
-      botao.disabled = false;
-      botao.textContent = rotulo;
+    }, function () {
+      clearTimeout(relogio);
+      planoB();
     });
   });
 })();

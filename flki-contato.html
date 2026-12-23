@@ -19,8 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fontes/bungee.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/flk.css">
-<script src="assets/flk.js" defer></script>
+<link rel="stylesheet" href="assets/flk.css?v=2">
+<script src="assets/flk.js?v=2" defer></script>
 </head>
 <body>
 
@@ -61,8 +61,11 @@
       </div>
       <fieldset><legend>O que você precisa?</legend><div class="opcoes"><label><input type="checkbox" name="Precisa de" value="Site do negócio">Site do negócio</label><label><input type="checkbox" name="Precisa de" value="Agendamento">Agendamento</label><label><input type="checkbox" name="Precisa de" value="Loja online">Loja online</label><label><input type="checkbox" name="Precisa de" value="Logo">Logo</label><label><input type="checkbox" name="Precisa de" value="Ainda não sei">Ainda não sei</label></div></fieldset>
       <div class="campo"><label for="msg">Conta um pouco</label><textarea id="msg" name="Mensagem" rows="4" placeholder="O que você faz, onde fica e o que quer no site"></textarea></div>
-      <p class="erro" id="falha" role="alert" hidden>Não deu pra enviar agora. Tenta de novo ou chama no WhatsApp.</p>
       <button class="btn btn-ink" id="enviar" type="submit">Pedir orçamento</button>
+      <div class="reserva" id="falha" role="alert" hidden>
+        <p>Tá demorando mais que o normal. Manda pelo WhatsApp: seu pedido já vai escrito.</p>
+        <a class="btn btn-ink" id="reserva" href="https://wa.me/5511975420333" target="_blank" rel="noopener">Mandar pelo WhatsApp</a>
+      </div>
       <p class="mini">Ao enviar, você concorda com a <a href="privacidade.html">política de privacidade</a>.</p>
     </form>
     <div class="ok" id="ok" tabindex="-1" role="status" hidden>

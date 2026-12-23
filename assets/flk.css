@@ -190,6 +190,8 @@ header{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--white)
 .opcoes input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
 .mel{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .form .btn{align-self:flex-start}
+.reserva{background:var(--lemon);border-radius:var(--r-md);padding:20px}
+.reserva p{font-weight:700;margin-bottom:14px}
 .form .mini{font-size:15px;color:var(--ink-500)}
 .form .mini a{text-decoration:underline}
 .ok p{margin:12px 0 20px;font-size:19px}
