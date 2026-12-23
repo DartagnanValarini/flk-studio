@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JARL Barbearia MVP</title>
+<title>JARL Barbearia — demonstração de agendamento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Grenze:wght@600;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,8 @@ nav a[aria-current=page]{background:#b3261e}
 nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .hero{position:relative;height:clamp(170px,26vw,260px);overflow:hidden}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .cap{position:absolute;left:max(5vw,16px);bottom:18px;color:#efe6d6;max-width:30ch}
+@media(max-width:700px){.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0f1a20e6,#0f1a2099)}}
+.hero .cap{z-index:1;position:absolute;left:max(5vw,16px);bottom:18px;color:#efe6d6;max-width:30ch}
 .hero .cap p{margin:6px 0 0;color:#cdd6d2}
 .view{display:none}.view.on{display:block}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}

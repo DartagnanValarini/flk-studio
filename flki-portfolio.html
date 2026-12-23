@@ -1,293 +1,131 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FLK! Studios — Portfólio de sites e apps</title>
-<meta property="og:title" content="FLK! Studios — Portfólio de sites e apps">
-<meta property="og:description" content="Sites, apps e identidade feitos pela FLK! Studios. Sites pra pequenas empresas a partir de R$ 300.">
+<title>FLK! Studios — Portfólio de sites e modelos</title>
+<meta name="description" content="Projetos no ar e modelos de site da FLK! Studios: barbearia, cafeteria, pizzaria, hamburgueria, loja de roupa e mais.">
+<link rel="canonical" href="https://flkstudios.com.br/flki-portfolio.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FLK! Studios">
+<meta property="og:url" content="https://flkstudios.com.br/flki-portfolio.html">
+<meta property="og:title" content="FLK! Studios — Portfólio de sites e modelos">
+<meta property="og:description" content="Projetos no ar e modelos de site da FLK! Studios: barbearia, cafeteria, pizzaria, hamburgueria, loja de roupa e mais.">
 <meta property="og:image" content="https://flkstudios.com.br/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="FLK! Studios: seu negócio na internet a partir de R$ 300">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://flkstudios.com.br/assets/og-image.png">
-<meta name="description" content="Sites, apps e identidade feitos pela FLK! Studios. Sites pra pequenas empresas a partir de R$ 300.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --lemon:#D2FF00; --lemon-rgb: 210, 255, 0; --acento: #D600F2; --ink:#111112;
-    --lemon-050: #FFFF9E; --lemon-600: #679E00; --lemon-800: #306100;
-    --ink-800:#1C1C1E; --ink-700:#2A2A2D; --ink-500:#55555A; --ink-300:#9A9AA0; --ink-100:#D6D6DA;
-    --paper:#F9F9F9; --white:#FFFFFF; --win:#3DDC6B; --alert:#FF4D00; --info:#4D65FF;
-    --logo-bang: #306100; --focus:#111112;
-    --font-display:'Bungee',system-ui,sans-serif;
-    --font-body:'Archivo',system-ui,sans-serif;
-    --font-mono:'Space Mono',ui-monospace,monospace;
-    --r-sm:10px; --r-md:16px; --r-lg:24px; --r-xl:32px; --r-full:999px;
-    --shadow-soft:0 10px 30px rgba(17,17,18,.12);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--font-body);background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:inherit;text-decoration:none}
-  :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
-  .btn:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
-
-  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-weight:800;font-size:15px;
-    padding:14px 26px;border:none;border-radius:var(--r-full);cursor:pointer;text-decoration:none;position:relative;--drop:6px;
-    -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;
-    transition:transform .09s ease, box-shadow .09s ease;will-change:transform,box-shadow}
-  .btn-primary{background:var(--lemon);color:var(--ink);box-shadow:0 var(--drop) 0 var(--ink)}
-  .btn-primary:active,.btn-primary.is-down{transform:translateY(var(--drop));box-shadow:0 0 0 var(--ink)}
-  .btn-dark{background:var(--ink);color:var(--lemon);box-shadow:0 var(--drop) 0 #000}
-  .btn-dark:active,.btn-dark.is-down{transform:translateY(var(--drop));box-shadow:0 0 0 #000}
-  .btn-lg{padding:18px 34px;font-size:18px;--drop:8px}
-  .pill{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:12px;padding:6px 14px;
-    border-radius:var(--r-full);text-transform:uppercase;letter-spacing:.5px}
-  .pill-lemon{background:var(--lemon);color:var(--ink)}
-  .pill-ink{background:var(--ink);color:var(--lemon)}
-
-  /* NAV */
-  header{position:sticky;top:0;z-index:50;background:var(--ink);border-bottom:1px solid var(--ink-700)}
-  .nav{max-width:1920px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-  .logo{font-family:var(--font-display);font-size:24px;color:var(--white);line-height:1}
-  .logo b{color:var(--lemon)}
-  .nav-links{display:flex;gap:8px;align-items:center}
-  .nav-links a{font-weight:700;font-size:14px;color:var(--ink-100);padding:8px 14px;border-radius:var(--r-full);transition:.15s}
-  .nav-links a:hover{background:var(--ink-700);color:var(--white)}
-  .nav-links a.active{background:var(--lemon);color:var(--ink)}
-  .nav-links a.cta{color:var(--ink)}
-  .nav .btn{padding:10px 20px;font-size:14px}
-  .burger{display:none;background:var(--ink);border:none;border-radius:var(--r-sm);width:44px;height:44px;cursor:pointer;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px;-webkit-tap-highlight-color:transparent}
-  .burger span{display:block;width:20px;height:2.5px;background:var(--lemon);border-radius:2px;transition:.2s}
-  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
-  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
-  @media(max-width:820px){
-    .burger{display:flex}
-    .nav-links{position:fixed;inset:64px 0 auto 0;background:var(--ink);flex-direction:column;align-items:stretch;gap:2px;padding:16px 20px 24px;border-bottom:4px solid var(--lemon);transform:translateY(-120%);transition:transform .25s ease,visibility .25s;visibility:hidden;pointer-events:none;box-shadow:0 20px 40px rgba(0,0,0,.3)}
-    .nav-links.open{transform:translateY(0);visibility:visible;pointer-events:auto}
-    .nav-links a{color:var(--paper);font-size:16px;padding:14px 16px}
-    .nav-links a:hover,.nav-links a.active{background:var(--ink-700);color:var(--lemon)}
-    .nav-links a.cta{background:var(--lemon);color:var(--ink);text-align:center;justify-content:center;margin-top:10px;box-shadow:0 6px 0 #000}
-    .nav-links a.cta:hover{color:var(--ink)}
-  }
-  
-  /* HERO */
-  .phero{max-width:1120px;margin:0 auto;padding:70px 28px 10px;position:relative}
-  .phero .pill{margin-bottom:20px}
-  .phero h1{font-family:var(--font-display);font-size:clamp(38px,7vw,80px);line-height:1;letter-spacing:-1px;max-width:15ch}
-  .phero h1 em{font-style:normal;color:var(--lemon-600);position:relative;white-space:nowrap}
-  .phero h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:6%;height:32%;background:var(--lemon);z-index:-1;border-radius:4px;transform:rotate(-1.2deg)}
-  .phero p{font-size:20px;color:var(--ink-500);max-width:600px;margin-top:24px}
-  .phero-deco{position:absolute;top:30px;right:-40px;width:300px;height:300px;background:var(--lemon);
-    border-radius:46% 54% 60% 40%;opacity:.14;filter:blur(6px);z-index:-1}
-  @media(max-width:820px){.phero-deco{display:none}}
-
-  /* FILTROS */
-  .filters{max-width:1120px;margin:0 auto;padding:36px 28px 10px;display:flex;gap:10px;flex-wrap:wrap}
-  .chip{font-family:var(--font-body);font-weight:800;font-size:13px;padding:10px 18px;border-radius:var(--r-full);
-    border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:.12s;
-    -webkit-tap-highlight-color:transparent;text-transform:uppercase;letter-spacing:.5px}
-  .chip:hover{background:var(--ink);color:var(--lemon)}
-  .chip.on{background:var(--lemon);border-color:var(--ink);color:var(--ink)}
-
-  /* GALERIA */
-  .gallery{max-width:1120px;margin:0 auto;padding:24px 28px 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  @media(max-width:900px){.gallery{grid-template-columns:1fr 1fr}}
-  @media(max-width:600px){.gallery{grid-template-columns:1fr}}
-  .work{border-radius:var(--r-lg);overflow:hidden;position:relative;min-height:280px;padding:24px;
-    display:flex;flex-direction:column;justify-content:flex-end;color:var(--white);transition:transform .15s, box-shadow .15s}
-  .work:hover{transform:translateY(-6px) scale(1.01);box-shadow:var(--shadow-soft)}
-  .work .tag{position:absolute;top:20px;left:20px}
-  .work span.meta{font-family:var(--font-mono);font-size:12px;opacity:.85;margin-bottom:6px}
-  .work h4{font-family:var(--font-display);font-size:20px;letter-spacing:-.3px;line-height:1.05}
-  .work .go{margin-top:14px;font-weight:800;font-size:13px;color:var(--lemon);display:inline-flex;gap:6px;align-items:center}
-  .work.hide{display:none}
-  /* gradientes por categoria */
-  .bg-game{background:linear-gradient(135deg,#2A2A2D,#111112)}
-  .bg-brand{background:linear-gradient(135deg,var(--lemon-800), #111112)}
-  .bg-camp{background:linear-gradient(135deg,#4D65FF,#111112)}
-  .bg-motion{background:linear-gradient(135deg,#FF4D00,#111112)}
-  .bg-ux{background:linear-gradient(135deg,#3DDC6B,#111112)}
-  /* cases com imagem de capa */
-  .work.has-img{background-size:cover;background-position:center}
-  .work.has-img::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,18,0) 42%,rgba(17,17,18,.96) 64%)}
-  .work.has-img>*{position:relative}
-  .work.has-img .tag{position:absolute}
-  .work.bg-maraz{background:#fff url(assets/maraz-20-anos.png) center 22%/auto 42% no-repeat}
-  .bg-pand{background-image:url(assets/pandherya-s7.jpg)}
-  .work.bg-conceito{background-color:#111112;background-size:cover;background-position:center top}
-  .work.bg-corvo{background:#111112 url(assets/cla-do-corvo.jpg) 92% 32%/210% auto no-repeat}
-
-  .empty{max-width:1120px;margin:0 auto;padding:0 28px 40px;color:var(--ink-500);font-size:15px;display:none}
-
-  /* CTA */
-  .cta-band{max-width:1120px;margin:40px auto 88px;padding:0 28px}
-  .cta-inner{background:var(--lemon);border-radius:var(--r-xl);padding:56px 44px;text-align:center;position:relative;overflow:hidden}
-  .cta-inner h2{font-family:var(--font-display);font-size:clamp(26px,5vw,48px);line-height:1;letter-spacing:-1px}
-  .cta-inner p{font-size:18px;color:#2A2A2D;margin:16px auto 28px;max-width:460px;font-weight:600}
-  .cta-inner .dot{position:absolute;width:120px;height:120px;background:var(--ink);border-radius:50%;opacity:.08}
-  .cta-inner .dot.one{top:-30px;left:-20px}.cta-inner .dot.two{bottom:-40px;right:-10px;width:180px;height:180px}
-
-  /* FOOTER */
-  footer{background:var(--ink);color:var(--ink-300);padding:56px 28px 30px}
-  .foot{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:36px;border-bottom:1px solid var(--ink-700)}
-  .foot .logo{color:var(--white);margin-bottom:14px}.foot .logo b{color:var(--lemon)}
-  .foot .col h5{color:var(--white);font-family:var(--font-display);font-size:13px;margin-bottom:14px;letter-spacing:.5px}
-  .foot .col a{display:block;font-size:14px;padding:5px 0;transition:.15s}.foot .col a:hover{color:var(--lemon)}
-  .foot-brand{max-width:280px}.foot-brand p{font-size:14px;margin-top:4px}
-  .foot-bottom{max-width:1120px;margin:22px auto 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--font-mono);font-size:12px}
-</style>
-  <script src="assets/flk-skin.js"></script>
+<link rel="preload" href="assets/fontes/bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/flk.css">
+<script src="assets/flk.js" defer></script>
 </head>
 <body>
 
-<!-- ===== NAV ===== -->
 <header>
   <div class="nav">
     <a href="index.html" class="logo">FLK<b>!</b> STUDIOS</a>
     <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
     <nav class="nav-links" id="navlinks">
-        <a href="index.html#servicos">Serviços</a>
-        <a href="index.html#precos">Preços</a>
-        <a href="flki-portfolio.html" class="active">Portfólio</a>
-        <a href="flki-sobre.html">Sobre</a>
-        <a href="flki-contato.html">Contato</a>
-        <a href="https://wa.me/5511975420333?text=Oi!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener" class="btn btn-primary cta">Orçamento 💬</a>
-      </nav>
+      <a href="index.html#modelos">Modelos</a>
+      <a href="index.html#precos">Preços</a>
+      <a href="flki-portfolio.html" class="active" aria-current="page">Portfólio</a>
+      <a href="flki-sobre.html">Sobre</a>
+      <a href="flki-contato.html">Contato</a>
+      <a href="https://wa.me/5511975420333?text=Oi!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener" class="btn btn-primary cta">Orçamento</a>
+    </nav>
   </div>
 </header>
 
-<!-- ===== HERO ===== -->
-<div class="phero">
-  <span class="pill pill-ink">Portfólio 🏆</span>
-  <h1>Trampos que já tão <em>no ar</em></h1>
-  <p>Sites, apps e identidade que a gente já colocou no mundo. Filtra por tipo e dá uma olhada.</p>
-</div>
-
-<!-- ===== FILTROS ===== -->
-<div class="filters" id="filters">
-  <button class="chip on" data-cat="all">Tudo</button>
-  <button class="chip" data-cat="site">Sites</button>
-  <button class="chip" data-cat="app">Apps</button>
-  <button class="chip" data-cat="brand">Identidade</button>
-</div>
-
-<!-- ===== GALERIA ===== -->
-<div class="gallery" id="gallery">
-  <a href="case-maraz-20-anos.html" class="work has-img bg-maraz" data-cat="brand"><span class="pill pill-lemon tag">Identidade</span><span class="meta">MARAZ SEGUROS · 2026</span><h4>Logo comemorativo de 20 anos 🎉</h4><span class="go">Ver case →</span></a>
-  <a href="case-pandherya.html" class="work has-img bg-pand" data-cat="site"><span class="pill pill-lemon tag">Site</span><span class="meta">PANDHERYA · 2026</span><h4>Compêndio de um servidor de Valheim ⚔️</h4><span class="go">Ver case →</span></a>
-  <a href="case-cla-do-corvo.html" class="work has-img bg-corvo" data-cat="site"><span class="pill pill-lemon tag">Site</span><span class="meta">CLÃ DO CORVO · 2026</span><h4>Site do maior clã brasileiro de Valheim 🐦‍⬛</h4><span class="go">Ver case →</span></a>
-  <a href="jarl-barbearia/" class="work has-img bg-conceito" style="background-image:url(assets/portfolio/jarl-barbearia.webp)" data-cat="app"><span class="pill pill-lemon tag">Demo</span><span class="meta">JARL BARBEARIA · 2026</span><h4>Agendamento online de barbearia ✂️</h4><span class="go">Testar a demo →</span></a>
-  <a href="case-navalha-club.html" class="work has-img bg-conceito" style="background-image:url(assets/portfolio/navalha-club.webp)" data-cat="app"><span class="pill pill-lemon tag">App</span><span class="meta">NAVALHA CLUB · 2025</span><h4>App da barbearia 💈</h4><span class="go">Ver case →</span></a>
-  <a href="portfolio/do-pe/" class="work has-img bg-conceito" style="background-image:url(assets/portfolio/do-pe.webp)" data-cat="site"><span class="meta">DO PÉ · SUCOS</span><h4>Sucos integrais com a garrafa girando no rótulo 🍊</h4><span class="go">Ver o site →</span></a>
-  <a href="portfolio/coado-e-co/" class="work has-img bg-conceito" style="background-image:url(assets/portfolio/coado-e-co.webp)" data-cat="site"><span class="meta">COADO &amp; CO. · CAFETERIA</span><h4>Cafeteria de bairro com xícara 3D ☕</h4><span class="go">Ver o site →</span></a>
-  <a href="portfolio/massa-mae/" class="work has-img bg-conceito" style="background-image:url(assets/portfolio/massa-mae.webp)" data-cat="site"><span class="meta">MASSA MÃE · PADARIA</span><h4>Padaria de fermentação natural 🥖</h4><span class="go">Ver o site →</span></a>
-  <a href="portfolio/brasa-e-pao/" class="work has-img bg-conceito" style="background-image:url(assets/portfolio/brasa-e-pao.webp)" data-cat="site"><span class="meta">BRASA &amp; PÃO · HAMBURGUERIA</span><h4>Hamburgueria com cardápio em painéis 🍔</h4><span class="go">Ver o site →</span></a>
-  <a href="portfolio/barrica-47/" class="work has-img bg-conceito" style="background-image:url(assets/portfolio/barrica-47.webp)" data-cat="site"><span class="meta">BARRICA 47 · CERVEJARIA</span><h4>Cervejaria artesanal com a lata em vídeo 🍺</h4><span class="go">Ver o site →</span></a>
-  <a href="portfolio/caima/" class="work has-img bg-conceito" style="background-image:url(assets/portfolio/caima.webp)" data-cat="site"><span class="meta">CAIMÃ · AUTOMOTIVO</span><h4>Lançamento de SUV com voo de drone 🚙</h4><span class="go">Ver o site →</span></a>
-  <a href="portfolio/okinosmov/" class="work has-img bg-conceito" style="background-image:url(assets/portfolio/okinosmov.webp)" data-cat="site"><span class="meta">OKINOSMOV · LOJA DE ROUPA</span><h4>Loja de streetwear com moletom em 3D 🕷️</h4><span class="go">Ver o site →</span></a>
-</div>
-<p class="empty" id="empty">Ihh, nenhum trampo nessa categoria ainda. Bora fazer o primeiro? 🚀</p>
-
-<!-- ===== CTA ===== -->
-<div class="cta-band">
-  <div class="cta-inner">
-    <div class="dot one"></div><div class="dot two"></div>
-    <h2>O próximo pode ser o seu negócio</h2>
-    <p>Chama no WhatsApp e recebe um orçamento sem compromisso. Site a partir de R$ 300.</p>
-    <a href="https://wa.me/5511975420333?text=Oi!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener" class="btn btn-dark btn-lg">Chamar no WhatsApp 💬</a>
+<main>
+<section class="in">
+  <h1 class="t1">Projetos no ar</h1>
+  <p class="lead">Trabalhos feitos pra marca e comunidade de verdade.</p>
+  <div class="cartoes">
+    <a class="cartao" href="case-maraz-20-anos.html">
+      <img class="inteira" src="assets/maraz-20-anos.png" width="843" height="591" loading="lazy" alt="Tela do projeto Maraz Seguros">
+      <span><strong>Maraz Seguros</strong><small>Logo comemorativo de 20 anos, em Santo André</small></span>
+    </a>
+    <a class="cartao" href="case-pandherya.html">
+      <img src="assets/pandherya-s7.jpg" width="743" height="520" loading="lazy" alt="Tela do projeto Pandherya">
+      <span><strong>Pandherya</strong><small>Site de um servidor de Valheim</small></span>
+    </a>
+    <a class="cartao" href="case-cla-do-corvo.html">
+      <img src="assets/cla-do-corvo.jpg" width="728" height="510" loading="lazy" alt="Tela do projeto Clã do Corvo">
+      <span><strong>Clã do Corvo</strong><small>Site de um clã brasileiro de Valheim</small></span>
+    </a>
   </div>
-</div>
+</section>
+<section class="escuro">
+ <div class="in">
+  <h2 class="t2">Modelos pra se inspirar</h2>
+  <p class="lead">Marcas de exemplo. Os negócios não existem, mas os sites funcionam: abre e mexe.</p>
+  <div class="cartoes">
+    <a class="cartao" href="jarl-barbearia/">
+      <img class="topo" src="assets/portfolio/jarl-barbearia.webp" width="960" height="560" loading="lazy" alt="Tela do projeto JARL">
+      <span><strong>JARL</strong><small>Barbearia com agendamento</small></span>
+    </a>
+    <a class="cartao" href="case-navalha-club.html">
+      <img class="topo" src="assets/portfolio/navalha-club.webp" width="960" height="560" loading="lazy" alt="Tela do projeto Navalha Club">
+      <span><strong>Navalha Club</strong><small>App de barbearia, só o desenho</small></span>
+    </a>
+    <a class="cartao" href="portfolio/coado-e-co/">
+      <img src="assets/portfolio/coado-e-co.webp" width="960" height="560" loading="lazy" alt="Tela do projeto Coado &amp; Co.">
+      <span><strong>Coado &amp; Co.</strong><small>Cafeteria</small></span>
+    </a>
+    <a class="cartao" href="portfolio/massa-mae/">
+      <img src="assets/portfolio/massa-mae.webp" width="960" height="560" loading="lazy" alt="Tela do projeto Massa Mãe">
+      <span><strong>Massa Mãe</strong><small>Pizzaria e padaria</small></span>
+    </a>
+    <a class="cartao" href="portfolio/brasa-e-pao/">
+      <img src="assets/portfolio/brasa-e-pao.webp" width="960" height="560" loading="lazy" alt="Tela do projeto Brasa &amp; Pão">
+      <span><strong>Brasa &amp; Pão</strong><small>Hamburgueria</small></span>
+    </a>
+    <a class="cartao" href="portfolio/do-pe/">
+      <img src="assets/portfolio/do-pe.webp" width="960" height="560" loading="lazy" alt="Tela do projeto Do Pé">
+      <span><strong>Do Pé</strong><small>Sucos</small></span>
+    </a>
+    <a class="cartao" href="portfolio/okinosmov/">
+      <img src="assets/portfolio/okinosmov.webp" width="960" height="560" loading="lazy" alt="Tela do projeto Okinosmov">
+      <span><strong>Okinosmov</strong><small>Loja de roupa</small></span>
+    </a>
+    <a class="cartao" href="portfolio/barrica-47/">
+      <img src="assets/portfolio/barrica-47.webp" width="960" height="560" loading="lazy" alt="Tela do projeto Barrica 47">
+      <span><strong>Barrica 47</strong><small>Cervejaria</small></span>
+    </a>
+    <a class="cartao" href="portfolio/caima/">
+      <img src="assets/portfolio/caima.webp" width="960" height="560" loading="lazy" alt="Tela do projeto Caimã">
+      <span><strong>Caimã</strong><small>Lançamento de carro</small></span>
+    </a>
+  </div>
+ </div>
+</section>
+<section class="limao">
+ <div class="in fecho">
+  <h2 class="t2">O próximo pode ser o seu</h2>
+  <a class="btn btn-ink" href="https://wa.me/5511975420333?text=Oi!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+ </div>
+</section>
+</main>
 
-<!-- ===== FOOTER ===== -->
 <footer>
-  <div class="foot">
-    <div class="foot-brand">
-      <a href="index.html" class="logo">FLK<b>!</b> STUDIOS</a>
-      <p>Sites baratos, acessíveis e funcionais pra pequenas empresas. Preto absoluto, limão gritante e seu negócio no placar.</p>
-    </div>
-    <div class="col">
-      <h5>Estúdio</h5>
-        <a href="index.html#servicos">Serviços</a>
-        <a href="index.html#precos">Preços</a>
-        <a href="flki-portfolio.html">Portfólio</a>
-        <a href="flki-sobre.html">Sobre</a>
-        <a href="flki-contato.html">Contato</a>
-      </div>
-    <div class="col">
-      <h5>Contato</h5>
-        <a href="https://wa.me/5511975420333" target="_blank" rel="noopener">💬 +55 11 97542-0333</a>
-        <a href="mailto:contato@flkstudios.com.br">📨 contato@flkstudios.com.br</a>
-        <a href="flki-contato.html">📍 São Paulo · atendimento online</a>
-      </div>
-  </div>
-  <div class="foot-bottom">
-    <span>© 2026 FLK! STUDIOS · sites pra pequenas empresas 🏆 · <a href="privacidade.html" style="text-decoration:underline">Privacidade</a></span>
-    <span data-flk-paleta>#D2FF00 · #111112</span>
+  <div class="pe">
+    <div><div class="logo">FLK<b>!</b> STUDIOS</div>Site bonito, de preço justo e que funciona, pra pequeno negócio.</div>
+    <nav aria-label="Páginas">
+      <a href="index.html#modelos">Modelos</a>
+      <a href="index.html#precos">Preços</a>
+      <a href="flki-portfolio.html">Portfólio</a>
+      <a href="flki-sobre.html">Sobre</a>
+    </nav>
+    <nav aria-label="Contato">
+      <a href="https://wa.me/5511975420333?text=Oi!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener">WhatsApp 11 97542-0333</a>
+      <a href="mailto:contato@flkstudios.com.br">contato@flkstudios.com.br</a>
+      <span>São Paulo, atendimento online</span>
+    </nav>
+    <div class="legal">© 2026 FLK! STUDIOS · <a href="privacidade.html">Privacidade</a></div>
   </div>
 </footer>
-
-<script>
-  // Menu hamburguer mobile
-  (function(){
-    var burger=document.getElementById('burger'), menu=document.getElementById('navlinks');
-    if(burger){
-      burger.addEventListener('click',function(){
-        var open=menu.classList.toggle('open');
-        burger.setAttribute('aria-expanded',open?'true':'false');
-        burger.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
-      });
-      menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');burger.setAttribute('aria-expanded','false')})});
-    }
-  })();
-
-  // Filtro do portfólio
-  var chips=document.querySelectorAll('.chip');
-  var works=document.querySelectorAll('#gallery .work');
-  var empty=document.getElementById('empty');
-  chips.forEach(function(c){
-    c.addEventListener('click',function(){
-      chips.forEach(function(x){x.classList.remove('on')});
-      c.classList.add('on');
-      var cat=c.dataset.cat, shown=0;
-      works.forEach(function(w){
-        var ok = cat==='all' || (' '+w.dataset.cat+' ').indexOf(' '+cat+' ')>-1;
-        w.classList.toggle('hide',!ok);
-        if(ok) shown++;
-      });
-      empty.style.display = shown? 'none':'block';
-    });
-  });
-  // Afundamento dos botões no toque
-  document.querySelectorAll('.btn').forEach(function(b){
-    var down=function(){b.classList.add('is-down')};var up=function(){b.classList.remove('is-down')};
-    b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);
-    b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);
-    b.addEventListener('touchstart',down,{passive:true});b.addEventListener('touchend',up);b.addEventListener('touchcancel',up);
-  });
-</script>
-
-<!-- ===== WHATSAPP FIXO ===== -->
-<style>
-  .wa-float{position:fixed;right:18px;bottom:18px;z-index:999;display:inline-flex;align-items:center;gap:8px;
-    background:var(--lemon,#D2FF00);color:#111112;font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-size:15px;
-    text-decoration:none;padding:13px 20px;border:3px solid #111112;border-radius:999px;box-shadow:0 6px 0 #111112;
-    transition:transform .09s ease,box-shadow .09s ease;-webkit-tap-highlight-color:transparent}
-  .wa-float .ic{font-size:20px;line-height:1}
-  .wa-float:hover{transform:translateY(-2px)}
-  .wa-float:active{transform:translateY(6px);box-shadow:0 0 0 #111112}
-  @media(max-width:640px){.wa-float{right:14px;bottom:14px;padding:12px 16px;font-size:14px}}
-  @media print{.wa-float{display:none}}
-</style>
-<a class="wa-float" href="https://wa.me/5511975420333?text=Oi!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener" aria-label="Pedir orçamento pelo WhatsApp"><span class="ic" aria-hidden="true">💬</span><span>Orçamento no zap</span></a>
 </body>
 </html>
