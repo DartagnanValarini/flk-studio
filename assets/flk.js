@@ -27,7 +27,14 @@
   ramos.forEach(function (b) {
     b.addEventListener('click', function () {
       ramos.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-      document.querySelectorAll('[data-tela]').forEach(function (t) { t.hidden = t.dataset.tela !== b.dataset.ramo; });
+      var mostra = function () {
+        if (b.getAttribute('aria-pressed') !== 'true') return; // já escolheram outro
+        document.querySelectorAll('[data-tela]').forEach(function (t) { t.hidden = t.dataset.tela !== b.dataset.ramo; });
+      };
+      // só troca quando a imagem chegou, para o celular não ficar preto
+      var img = document.querySelector('[data-tela="' + b.dataset.ramo + '"] img');
+      img.loading = 'eager';
+      if (img.decode) img.decode().then(mostra, mostra); else mostra();
     });
   });
 
