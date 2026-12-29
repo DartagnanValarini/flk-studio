@@ -68,6 +68,7 @@ header{padding:18px 16px 8px;max-width:1240px;margin:auto}
 <section class="bar">
   <p class="note" id="sNote">Novos leads entram pelo Claude (busca no Google Maps ou CNPJ) e aparecem aqui sozinhos.</p>
   <div class="tools">
+    <button class="btn lime" type="button" id="addBtn">+ Incluir lead</button>
     <div class="chips" id="chips"></div>
     <select id="fStatus" aria-label="Filtrar por status"></select>
     <select id="fSort" aria-label="Ordenar"><option value="s">Maior nota</option><option value="r">Mais avaliações</option><option value="n">Nome</option></select>
@@ -86,6 +87,10 @@ main{max-width:1240px;margin:auto;padding:8px 16px 40px;display:grid;grid-templa
 .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
 .tag{font-size:12px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--mute)}
 .tag.r{border-color:#ff6b4a66;color:var(--hot)}.tag.g{border-color:#D2FF0055;color:var(--lime)}.tag.s{border-color:#6b8cff66;color:#9fb3ff}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}.item:has(.lead[aria-current=true]){border-color:var(--lime)}
+.item .lead{background:none;border:0;border-radius:0;padding-bottom:8px}.item .lead:focus-visible{outline-offset:-3px}
+.stsel{display:flex;align-items:center;gap:8px;padding:0 12px 12px 76px}.stsel select,.stbig{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;font-size:16px;font-weight:700;cursor:pointer;max-width:100%}
+select.on{border-color:var(--lime);color:var(--lime)}
 .ring{position:relative;width:52px;height:52px}.ring svg{display:block}.ring b{position:absolute;inset:0;display:grid;place-items:center;font:400 15px Bungee,sans-serif}
 .empty{color:var(--mute);padding:24px;text-align:center;border:1px dashed var(--line);border-radius:16px}
 </style>
@@ -126,10 +131,29 @@ h4{margin:0 0 8px;font-size:15px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--lime);color:#111112;font-weight:700;padding:10px 16px;border-radius:999px;box-shadow:3px 3px 0 #000;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 .back{display:none}
+#add{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:20px}
+#add::backdrop{background:#000a}#add h2{font:400 22px/1.1 Bungee,sans-serif;margin:0 0 14px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fg label{display:grid;gap:4px;font-size:14px;font-weight:700;align-content:start}.fg .w{grid-column:1/-1}
+.fg input,.fg select{width:100%;min-height:44px;font-size:16px;font-weight:400;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.fg textarea{min-height:72px;font-weight:400}
+.err{color:var(--hot);font-size:14px;margin:10px 0 0;min-height:1.4em}.fa{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+@media(max-width:480px){.fg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:979px){#detail{position:fixed;inset:0;z-index:5;border-radius:0;overflow:auto;display:none}#detail.open{display:block}.back{display:inline-flex}}
 </style>
   <article id="detail" aria-live="polite"></article>
 </main>
+<dialog id="add" aria-labelledby="addT"><form id="aForm" novalidate><h2 id="addT">Incluir lead</h2>
+  <div class="fg">
+    <label class="w">Nome do negócio<input id="aName" autocomplete="off" maxlength="120"></label>
+    <label>Nicho<input id="aNiche" list="nichos" autocomplete="off" maxlength="60"><datalist id="nichos"></datalist></label>
+    <label>Telefone com DDD<input id="aPhone" type="tel" autocomplete="off" placeholder="(11) 91234-5678"></label>
+    <label class="w">Endereço (rua, número - bairro)<input id="aAddr" autocomplete="off" maxlength="200"></label>
+    <label class="w">Site ou Instagram<input id="aSite" autocomplete="off" autocapitalize="none" maxlength="200" placeholder="deixe vazio se não tiver"></label>
+    <label>Nota no Google<input id="aRating" inputmode="decimal" autocomplete="off" placeholder="4,8"></label>
+    <label>Nº de avaliações<input id="aReviews" inputmode="numeric" autocomplete="off" placeholder="120"></label>
+    <label class="w">Status<select id="aSt"></select></label>
+    <label class="w">Anotações<textarea id="aNote"></textarea></label>
+  </div><p class="err" id="aErr" role="alert"></p>
+  <div class="fa"><button class="btn" type="button" id="aCancel">Cancelar</button><button class="btn lime" type="submit" id="aSave">Incluir</button></div></form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -141,7 +165,7 @@ const CAT=["Loja de carros","Imobiliária","Loja de roupas","Ótica","Floricultu
 const QUERY={"Salão":"salão de beleza","Oficina":"oficina mecânica","Pet shop":"pet shop"};
 const BOOK=["Barbearia","Salão","Dentista","Pet shop","Academia","Clínica estética","Clínica","Tatuagem","Estética automotiva","Autoescola","Escola de idiomas"];
 const FOOD=["Padaria","Pizzaria","Restaurante","Lanchonete","Confeitaria"];
-const FLOW=["Novo","Prévia enviada","Conversando","Proposta","Fechou","Descartado"];
+const FLOW=["Novo","Enviado","Prévia enviada","Conversando","Proposta","Fechou","Descartado"];
 const TALK=["Prévia enviada","Conversando","Proposta"];
 
 const $=i=>document.getElementById(i);
@@ -155,6 +179,7 @@ let sel=null,fN="Todos",fS="Ativos",fSort="s",fT="";
 function kind(s){s=(s||"").toLowerCase();if(!s)return"none";if(/instagram|facebook/.test(s))return"insta";if(/wa\.me|wa\.link|whatsapp/.test(s))return"zap";if(/booksy|cashbarber|bestbarbers|bhairapp|nextfit|trinks|avec|maapp|prks\.com|meudoutor|saudevet/.test(s))return"book";if(/ifood|wabiz|saipos|accon|goomer|anota|delivery|kuppi|yooga|whatsmenu|vendizap|rappi|pedidosite|epadoca|mercadoshops/.test(s))return"deliv";if(/linktr|beacons|bio\.site|bit\.ly|mpgs|linkbio|carrd|sites\.google|wixsite|lovable\.app|pages\.dev|netlify|123meu|cartao-digital|keepo|msha\.ke|biolink|airgo|tinyurl|w\.app|lucro-local|\.site$/.test(s))return"link";return"site"}
 const KL={none:"sem site",insta:"só Instagram",zap:"só WhatsApp",book:"só app de agenda",deliv:"só app de delivery",link:"só link na bio",site:"tem site"};
 const mobile=p=>/\(\d\d\)\s?9\d{4}/.test(p||"");
+const stars=n=>Number(n)?"★ "+String(n).replace(".",","):"sem nota";
 const bairro=a=>(a||"").split(" - ").pop();
 
 function score(l){
@@ -172,7 +197,7 @@ function score(l){
   const parts=[
     ["Presença digital",pres,35,KL[k],"#ff6b4a"],
     ["Movimento",mov,20,num(rv)+" avaliações","#ffb84a"],
-    ["Nota no Google",nota,10,"★ "+String(rt).replace(".",","),"#ffd84a"],
+    ["Nota no Google",nota,10,rt?stars(rt):"sem nota","#ffd84a"],
     ["Encaixe do plano",enc,15,encT,"#D2FF00"],
     ["Distância do líder",vis,10,num(rv)+" vs "+num(lead),"#6b8cff"],
     ["Contato",zap,10,mobile(l.phone)?"celular, chama no Zap":"fixo, melhor ligar","#5fe08a"]];
@@ -192,7 +217,7 @@ function msg(l,s){
   const first=l.name.split(/[-|•]/)[0].trim();
   const gap={none:"vi que vocês ainda não têm um site próprio",insta:"vi que quem procura vocês no Google cai direto no Instagram",zap:"vi que o link de vocês no Google leva só pro WhatsApp",link:"vi que o link de vocês no Google é uma página de links",book:"vi que vocês usam um app de terceiro pra agenda",deliv:"vi que os pedidos de vocês vão por app de delivery",site:"dei uma olhada no site de vocês"}[s.k];
   const offer=s.plan[0]==="Site + Agendamento"?"um site com agendamento online, onde o cliente marca sozinho":s.plan[0]==="Loja Online"?"um site com pedido online direto, sem comissão de app":"um site simples com endereço, horário, fotos e botão de WhatsApp";
-  return`Oi, tudo bem? Aqui é o Dart, da FLK! Studios. A gente faz sites pra pequenos negócios.\n\nAchei a ${first} no Google: ${String(l.rating).replace(".",",")} estrelas com ${num(l.reviews)} avaliações, parabéns! Só que ${gap}.\n\nMontei uma ideia de ${offer}. Posso te mandar uma prévia pra você ver como ficaria? Sem compromisso.`;
+  return`Oi, tudo bem? Aqui é o Dart, da FLK! Studios. A gente faz sites pra pequenos negócios.\n\n${l.rating&&l.reviews?`Achei a ${first} no Google: ${String(l.rating).replace(".",",")} estrelas com ${num(l.reviews)} avaliações, parabéns! Só que ${gap}`:`Cheguei até a ${first} e ${gap}`}.\n\nMontei uma ideia de ${offer}. Posso te mandar uma prévia pra você ver como ficaria? Sem compromisso.`;
 }
 function waLink(l,text){const d=(l.phone||"").replace(/\D/g,"");return d?`https://wa.me/55${d}?text=${encodeURIComponent(text)}`:""}
 
@@ -215,25 +240,27 @@ function renderKpis(){
   $("where").textContent=`${num(all.length)} negócios · ${ns.size} nichos`;
   $("chips").innerHTML=["Todos",...[...ns].sort()].map(n=>`<button class="chip" type="button" data-n="${esc(n)}" aria-pressed="${n===fN}">${esc(n)}</button>`).join("");
 }
+const stSel=l=>`<select data-sid="${esc(l.id)}" class="${l.st==="Novo"?"":"on"}" aria-label="Status de ${esc(l.name)}">${FLOW.map(f=>`<option${f===l.st?" selected":""}>${f}</option>`).join("")}</select>`;
 function renderList(){
   const v=visible();
-  $("list").innerHTML=v.length?v.map(([l,s])=>`<button class="lead" type="button" data-id="${esc(l.id)}" aria-current="${l.id===sel}">${ring(s.total,52)}<div><h3>${esc(l.name)}</h3><div class="meta">${esc(l.niche)} · ${esc(bairro(l.addr))}${l.st!=="Novo"?" · "+esc(l.st):""}</div><div class="tags"><span class="tag ${s.k==="site"?"g":"r"}">${KL[s.k]}</span><span class="tag">★ ${esc(String(l.rating).replace(".",","))} · ${num(l.reviews)}</span><span class="tag s">${esc(s.plan[0])}</span></div></div></button>`).join(""):`<div class="empty">Nenhum lead com esses filtros.</div>`;
+  $("list").innerHTML=v.length?v.map(([l,s])=>`<div class="item"><button class="lead" type="button" data-id="${esc(l.id)}" aria-current="${l.id===sel}">${ring(s.total,52)}<div><h3>${esc(l.name)}</h3><div class="meta">${esc(l.niche)} · ${esc(bairro(l.addr))}</div><div class="tags"><span class="tag ${s.k==="site"?"g":"r"}">${KL[s.k]}</span><span class="tag">${esc(stars(l.rating))} · ${num(l.reviews)}</span><span class="tag s">${esc(s.plan[0])}</span></div></div></button><div class="stsel">${stSel(l)}</div></div>`).join(""):`<div class="empty">Nenhum lead com esses filtros.</div>`;
 }
 function renderDetail(){
   const d=$("detail"),l=leads.get(sel);
   if(!l){d.innerHTML=`<div class="sec"><h4>Escolha um lead</h4><p class="hint">Toque num negócio da lista para ver o diagnóstico, a nota e a mensagem pronta.</p></div>`;return}
   const s=score(l),m=l.draft||msg(l,s),wa=waLink(l,m),maps=l.cid&&/^\d+$/.test(l.cid)?`https://maps.google.com/?cid=${l.cid}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.name+" "+l.addr)}`;
-  const found=[KL[s.k],l.rating<4.5?"nota "+String(l.rating).replace(".",","):"nota alta",l.reviews>=1000?"muito movimento":l.reviews<100?"pouca avaliação":"",mobile(l.phone)?"tem celular":"só fixo"].filter(Boolean);
+  const found=[KL[s.k],!l.rating?"sem nota":l.rating<4.5?"nota "+String(l.rating).replace(".",","):"nota alta",l.reviews>=1000?"muito movimento":l.reviews<100?"pouca avaliação":"",mobile(l.phone)?"tem celular":"só fixo"].filter(Boolean);
   d.innerHTML=`
-  <div class="hero"><div><button class="btn back" type="button" id="back">← Lista</button><br class="back"><span class="pill">${esc(l.niche)} · Google Maps</span><h2>${esc(l.name)}</h2><div class="meta">${esc(l.phone||"sem telefone")} · ${esc(l.addr)}</div></div><div class="big">${ring(s.total,92)}<div class="temp" style="color:${tcol(s.total)}">● ${s.temp}</div></div></div>
+  <div class="hero"><div><button class="btn back" type="button" id="back">← Lista</button><br class="back"><span class="pill">${esc(l.niche)} · ${l.source==="manual"?"incluído à mão":"Google Maps"}</span><h2>${esc(l.name)}</h2><div class="meta">${esc(l.phone||"sem telefone")} · ${esc(l.addr)}</div></div><div class="big">${ring(s.total,92)}<div class="temp" style="color:${tcol(s.total)}">● ${s.temp}</div></div></div>
   <div class="acts">
     ${wa&&mobile(l.phone)?`<a class="btn lime" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>`:""}
     ${l.phone?`<a class="btn" href="tel:${esc(l.phone.replace(/\D/g,""))}">Ligar ${esc(l.phone)}</a>`:""}
     <a class="btn" href="${esc(maps)}" target="_blank" rel="noopener">Ver no Maps</a>
     ${l.site&&/^[\w.-]+\.[a-z]{2,}/i.test(l.site)?`<a class="btn" href="https://${esc(l.site.replace(/^https?:\/\//,""))}" target="_blank" rel="noopener">Link atual</a>`:""}
   </div>
+  <div class="sec"><h4>Status</h4><div class="flow">${FLOW.map(f=>`<button class="chip" type="button" data-st="${f}" aria-pressed="${l.st===f}">${f}</button>`).join("")}</div></div>
   <div class="sec"><div class="stats">
-    <div class="stat"><span class="lab">Nota</span><strong style="color:${l.rating<4.5?"var(--hot)":"var(--ink)"}">★ ${esc(String(l.rating).replace(".",","))}</strong></div>
+    <div class="stat"><span class="lab">Nota</span><strong style="color:${l.rating<4.5?"var(--hot)":"var(--ink)"}">${esc(stars(l.rating))}</strong></div>
     <div class="stat"><span class="lab">Avaliações</span><strong>${num(l.reviews)}</strong></div>
     <div class="stat"><span class="lab">Líder do nicho</span><strong>${num(s.lead)}</strong><small>avaliações</small></div>
     <div class="stat"><span class="lab">Site</span><strong style="color:${s.k==="site"?"var(--ink)":"var(--lime)"}">${s.k==="none"?"não tem":s.k==="site"?"tem":"fraco"}</strong><small>${KL[s.k]}</small></div>
@@ -248,18 +275,22 @@ function renderDetail(){
   <div class="sec"><h4>Mensagem pronta</h4><textarea id="msg" aria-label="Mensagem para o lead">${esc(m)}</textarea>
     <div class="acts" style="padding:8px 0 0;border:0"><button class="btn lime" type="button" id="copy">Copiar mensagem</button><button class="btn" type="button" id="reset">Refazer texto</button></div>
     <p class="hint">O botão WhatsApp abre a conversa com o texto acima já escrito. Mande um por vez e pare se a pessoa pedir.</p></div>
-  <div class="sec"><h4>Etapa</h4><div class="flow">${FLOW.map(f=>`<button class="chip" type="button" data-st="${f}" aria-pressed="${l.st===f}">${f}</button>`).join("")}</div>
-    <h4 style="margin-top:14px">Anotações</h4><textarea id="note" aria-label="Anotações" style="min-height:80px" placeholder="Quem atendeu, quando retornar…">${esc(l.note)}</textarea>
+  <div class="sec"><h4>Anotações</h4><textarea id="note" aria-label="Anotações" style="min-height:80px" placeholder="Quem atendeu, quando retornar…">${esc(l.note)}</textarea>
     <ul class="log">${(l.log||[]).slice(-6).reverse().map(x=>`<li>${esc(new Date(x.t).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}))} · ${esc(x.s)}</li>`).join("")||"<li>Sem histórico ainda</li>"}</ul>
-    <p class="hint">Etapa e anotações ficam salvas na sua conta.</p></div>`;
+    <p class="hint">Status e anotações ficam salvas na sua conta.</p></div>`;
 }
 function render(){tops();renderKpis();renderList();renderDetail()}
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),1800)}
 
 async function save(l){
-  if(!sb)return;
+  if(!sb)return false;
   const row={id:l.id,cid:l.cid||"",name:l.name,niche:l.niche,addr:l.addr||"",rating:l.rating||0,reviews:l.reviews||0,site:l.site||"",phone:l.phone||"",st:l.st,note:l.note||"",log:l.log||[]};
-  const{error}=await sb.from("radar_leads").upsert(row);if(error)toast("Não consegui salvar");
+  const{error}=await sb.from("radar_leads").upsert(row);if(error)toast("Não consegui salvar");return!error;
+}
+async function setSt(l,st){
+  if(!FLOW.includes(st)||st===l.st)return;const old={st:l.st,log:l.log};
+  l.st=st;l.log=[...(l.log||[]),{t:Date.now(),s:st}].slice(-30);render();
+  if(await save(l))toast("Status: "+st);else{Object.assign(l,old);render()}
 }
 
 function pick(id){sel=id;renderList();renderDetail();$("detail").classList.add("open");if(innerWidth<980)$("detail").scrollTop=0}
@@ -275,14 +306,37 @@ $("detail").addEventListener("click",async e=>{
   if(e.target.id==="copy"){try{await navigator.clipboard.writeText($("msg").value);toast("Mensagem copiada")}catch{$("msg").select();toast("Selecionei o texto: copie à mão")}return}
   if(e.target.id==="reset"){delete l.draft;renderDetail();return}
   const st=e.target.closest("[data-st]");
-  if(st&&st.dataset.st!==l.st){l.st=st.dataset.st;l.log=[...(l.log||[]),{t:Date.now(),s:l.st}].slice(-30);render();await save(l);toast("Etapa: "+l.st)}
+  if(st)setSt(l,st.dataset.st);
 });
 $("detail").addEventListener("input",e=>{const l=leads.get(sel);if(!l)return;if(e.target.id==="msg"){l.draft=e.target.value;const a=$("detail").querySelector('a.btn.lime');if(a)a.href=waLink(l,l.draft)}});
-$("detail").addEventListener("change",async e=>{const l=leads.get(sel);if(l&&e.target.id==="note"){l.note=e.target.value;await save(l);toast("Anotação salva")}});
+$("detail").addEventListener("change",async e=>{const l=leads.get(sel);if(l&&e.target.id==="note"){l.note=e.target.value;if(await save(l))toast("Anotação salva")}});
 
+$("list").addEventListener("change",e=>{const l=leads.get(e.target.dataset.sid);if(l)setSt(l,e.target.value)});
+
+const dig=p=>{let d=(p||"").replace(/\D/g,"");if(d.length>11&&d.startsWith("55"))d=d.slice(2);return d};
+$("addBtn").onclick=()=>{$("aForm").reset();$("aErr").textContent="";
+  $("nichos").innerHTML=[...new Set([...NICHES,...CAT,...[...leads.values()].map(l=>l.niche)])].sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${esc(n)}">`).join("");
+  $("aSt").innerHTML=FLOW.map(f=>`<option>${f}</option>`).join("");$("add").showModal();$("aName").focus()};
+$("aCancel").onclick=()=>$("add").close();
+$("aForm").addEventListener("submit",async e=>{e.preventDefault();
+  const v=i=>$(i).value.trim(),bad=(i,t)=>{$("aErr").textContent=t;$(i).focus()};$("aErr").textContent="";
+  const name=v("aName");if(!name)return bad("aName","Coloque o nome do negócio.");
+  let niche=v("aNiche");if(!niche)return bad("aNiche","Coloque o nicho.");
+  niche=[...$("nichos").options].map(o=>o.value).find(n=>n.toLowerCase()===niche.toLowerCase())||niche;
+  const d=dig(v("aPhone"));if(v("aPhone")&&d.length!==10&&d.length!==11)return bad("aPhone","Confira o telefone: DDD + número.");
+  const phone=d?`(${d.slice(0,2)}) ${d.slice(2,-4)}-${d.slice(-4)}`:"";
+  const rating=v("aRating")?Number(v("aRating").replace(",",".")):0;if(!(rating>=0&&rating<=5))return bad("aRating","A nota vai de 0 a 5.");
+  const rv=v("aReviews").replace(/\./g,"");if(!/^\d{0,7}$/.test(rv))return bad("aReviews","Coloque só números nas avaliações.");
+  const dup=[...leads.values()].find(l=>(d&&dig(l.phone)===d)||(l.name.toLowerCase()===name.toLowerCase()&&(l.addr||"").toLowerCase()===v("aAddr").toLowerCase()));
+  if(dup)return bad(d&&dig(dup.phone)===d?"aPhone":"aName",`Já está no Radar: ${dup.name} (${dup.st}).`);
+  const st=v("aSt"),row={id:"m:"+crypto.randomUUID(),cid:"",name,niche,addr:v("aAddr"),rating,reviews:Number(rv||0),site:v("aSite").replace(/^https?:\/\//i,"").replace(/^www\./i,"").replace(/^@/,"instagram.com/"),phone,st,note:v("aNote"),log:[{t:Date.now(),s:"Incluído à mão"+(st==="Novo"?"":" · "+st)}],source:"manual"};
+  $("aSave").disabled=true;const{error}=await sb.from("radar_leads").insert(row).then(x=>x,x=>({error:x}));$("aSave").disabled=false;
+  if(error){$("aErr").textContent="Não consegui salvar: "+error.message;return}
+  leads.set(row.id,rowToLead(row));$("add").close();fN="Todos";render();pick(row.id);toast("Lead incluído");
+});
 
 function start(){if(!sel){const v=visible();sel=v[0]?.[0].id||null}render();if(innerWidth<980)$("detail").classList.remove("open")}
-const rowToLead=r=>({id:r.id,cid:r.cid,name:r.name,niche:r.niche,addr:r.addr,rating:Number(r.rating)||0,reviews:r.reviews||0,site:r.site,phone:r.phone,st:r.st,note:r.note,log:r.log||[]});
+const rowToLead=r=>({id:r.id,cid:r.cid,name:r.name,niche:r.niche,addr:r.addr,rating:Number(r.rating)||0,reviews:r.reviews||0,site:r.site,phone:r.phone,st:r.st,note:r.note,log:r.log||[],source:r.source||""});
 async function load(){
   let all=[],from=0;
   for(;;){const{data,error}=await sb.from("radar_leads").select("*").range(from,from+999);if(error){toast("Erro ao carregar: "+error.message);return}all=all.concat(data);if(data.length<1000)break;from+=1000}
