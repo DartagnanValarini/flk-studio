@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar FLK!</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--card:#151517;--card2:#1c1c1f;--line:#2a2a2e;--ink:#f1f1ee;--mute:#9a9a9f;--lime:#D2FF00;--hot:#ff6b4a;--warm:#ffb84a;--cold:#6b8cff;--ok:#5fe08a}
+:root[data-theme=light]{--bg:#f3f3ef;--card:#fff;--card2:#f7f7f3;--line:#ddddd6;--ink:#111112;--mute:#5d5d63;--lime:#5d7a00;color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.lab{font:700 12px/1.2 "Space Mono",monospace;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<style>
+header{padding:18px 16px 8px;max-width:1240px;margin:auto}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font:400 30px/1 Bungee,sans-serif;letter-spacing:.5px}
+.logo b{color:var(--lime);font-weight:400}
+.sub{color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kpi strong{display:block;font:400 26px/1.1 Bungee,sans-serif}
+.kpi.h strong{color:var(--hot)}.kpi.c strong{color:var(--lime)}
+@media(max-width:520px){.kpi strong{font-size:20px}.kpi{padding:8px 9px}}
+</style>
+<header>
+  <div class="top"><div class="logo">RADAR <b>FLK!</b></div><button class="btn" id="sair" type="button" hidden style="margin-left:auto">Sair</button><div class="sub" id="where">Santo André · 8 nichos</div></div>
+  <div class="kpis">
+    <div class="kpi h"><span class="lab">Quentes</span><strong id="kHot">–</strong></div>
+    <div class="kpi"><span class="lab">No radar</span><strong id="kAll">–</strong></div>
+    <div class="kpi c"><span class="lab">Conversando</span><strong id="kTalk">–</strong></div>
+    <div class="kpi"><span class="lab">Fechados</span><strong id="kWon">–</strong></div>
+  </div>
+</header>
+
+<style>
+.bar{max-width:1240px;margin:auto;padding:8px 16px}
+.scan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px}
+.scan select,.scan input,.tools select,.tools input{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
+.btn{border:0;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer;background:var(--card2);border:1px solid var(--line);white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn.lime{background:var(--lime);color:#111112;border-color:var(--lime);box-shadow:3px 3px 0 #000}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.lead:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.note{font-size:13px;color:var(--mute);margin:6px 4px 0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;flex:1 1 100%}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 12px;min-height:38px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}
+.tools select{width:auto;flex:1 1 140px}.tools input{flex:2 1 180px;width:auto}
+@media(max-width:600px){.scan{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.scan .btn{grid-column:1/-1}}
+</style>
+<style>
+#login{max-width:420px;margin:12vh auto;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+#login h2{font:400 24px/1.1 Bungee,sans-serif;margin:0 0 6px}#login input{width:100%;min-height:44px;font-size:16px;margin-top:10px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+#login .btn{width:100%;margin-top:12px}
+</style>
+<section id="login" hidden><h2>Área restrita</h2><p class="sub">Entre com o e-mail da FLK! para abrir o Radar.</p>
+<form id="lForm"><input id="lEmail" type="email" autocomplete="email" required placeholder="seu e-mail" aria-label="E-mail"><input id="lCode" inputmode="numeric" autocomplete="one-time-code" placeholder="código do e-mail" aria-label="Código" hidden><button class="btn lime" id="lBtn" type="submit">Receber link de acesso</button></form>
+<p class="note" id="lMsg" role="status"></p></section>
+<section class="bar">
+  <p class="note" id="sNote">Novos leads entram pelo Claude (busca no Google Maps ou CNPJ) e aparecem aqui sozinhos.</p>
+  <div class="tools">
+    <div class="chips" id="chips"></div>
+    <select id="fStatus" aria-label="Filtrar por status"></select>
+    <select id="fSort" aria-label="Ordenar"><option value="s">Maior nota</option><option value="r">Mais avaliações</option><option value="n">Nome</option></select>
+    <input id="fText" type="search" aria-label="Procurar lead" placeholder="Procurar nome ou bairro">
+  </div>
+</section>
+
+<style>
+main{max-width:1240px;margin:auto;padding:8px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:980px){main{grid-template-columns:minmax(0,420px) minmax(0,1fr)}#detail{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}}
+#list{display:grid;gap:8px;align-content:start}
+.lead{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;text-align:left;width:100%}
+.lead[aria-current=true]{border-color:var(--lime)}
+.lead h3{margin:0;font-size:16px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lead .meta{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:12px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--mute)}
+.tag.r{border-color:#ff6b4a66;color:var(--hot)}.tag.g{border-color:#D2FF0055;color:var(--lime)}.tag.s{border-color:#6b8cff66;color:#9fb3ff}
+.ring{position:relative;width:52px;height:52px}.ring svg{display:block}.ring b{position:absolute;inset:0;display:grid;place-items:center;font:400 15px Bungee,sans-serif}
+.empty{color:var(--mute);padding:24px;text-align:center;border:1px dashed var(--line);border-radius:16px}
+</style>
+<main>
+  <div id="list" aria-label="Leads"></div>
+
+<style>
+#detail{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.hero{padding:18px;background:linear-gradient(160deg,#1f2a12 0%,var(--card) 70%);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;border-bottom:1px solid var(--line)}
+:root[data-theme=light] .hero{background:linear-gradient(160deg,#eef7cc 0%,var(--card) 70%)}
+.pill{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.hero h2{margin:0;font:700 clamp(26px,4.5vw,38px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.5px}
+.hero .meta{color:var(--mute);margin-top:6px;font-size:14px}
+.big{text-align:center}.big .ring{width:92px;height:92px}.big .ring b{font-size:26px}
+.temp{font-size:13px;margin-top:4px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line)}
+.sec{padding:14px 18px;border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px}
+.stat strong{display:block;font-size:22px;line-height:1.2}
+.stat small{color:var(--mute);font-size:12px}
+.why{display:grid;gap:8px;margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.6em minmax(0,10em);gap:10px;align-items:center;font-size:14px}
+.row .tr{height:8px;background:var(--card2);border-radius:9px;overflow:hidden}.row .tr i{display:block;height:100%;border-radius:9px}
+.row b{text-align:right}.row span:last-child{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.4em}.row span:last-child{display:none}}
+.stack{display:flex;height:10px;border-radius:9px;overflow:hidden;gap:2px;margin-top:10px}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#D2FF0010;border:1px solid #D2FF0066;border-radius:16px;padding:14px}
+.plan strong{font-size:20px;display:block}
+.plan p{margin:2px 0 0;color:var(--mute);font-size:14px}
+textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;min-height:150px;resize:vertical}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.flow .chip[aria-pressed=true]{background:var(--lime);color:#111112}
+.log{margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mute)}
+h4{margin:0 0 8px;font-size:15px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--lime);color:#111112;font-weight:700;padding:10px 16px;border-radius:999px;box-shadow:3px 3px 0 #000;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.back{display:none}
+@media(max-width:979px){#detail{position:fixed;inset:0;z-index:5;border-radius:0;overflow:auto;display:none}#detail.open{display:block}.back{display:inline-flex}}
+</style>
+  <article id="detail" aria-live="polite"></article>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const SEED=[];
+const LEADER={Barbearia:2910,"Salão":1411,Dentista:1511,Padaria:16173,Pizzaria:5145,Oficina:685,"Pet shop":6319,Academia:1004};
+const NICHES=["Barbearia","Salão","Dentista","Padaria","Pizzaria","Oficina","Pet shop","Academia","Clínica estética","Restaurante","Lanchonete","Imobiliária","Loja de roupas","Confeitaria","Loja de carros","Autoescola","Escola de idiomas","Advogado","Contabilidade","Ótica","Floricultura","Estética automotiva","Vidraçaria","Marcenaria"];
+const CAT=["Loja de carros","Imobiliária","Loja de roupas","Ótica","Floricultura","Marcenaria","Vidraçaria","Mercado","Autopeças","Papelaria","Material de construção"];
+const QUERY={"Salão":"salão de beleza","Oficina":"oficina mecânica","Pet shop":"pet shop"};
+const BOOK=["Barbearia","Salão","Dentista","Pet shop","Academia","Clínica estética","Clínica","Tatuagem","Estética automotiva","Autoescola","Escola de idiomas"];
+const FOOD=["Padaria","Pizzaria","Restaurante","Lanchonete","Confeitaria"];
+const FLOW=["Novo","Prévia enviada","Conversando","Proposta","Fechou","Descartado"];
+const TALK=["Prévia enviada","Conversando","Proposta"];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=n=>Number(n||0).toLocaleString("pt-BR");
+const leads=new Map(),TOP={};
+function tops(){for(const k in TOP)delete TOP[k];for(const l of leads.values())TOP[l.niche]=Math.max(TOP[l.niche]||0,l.reviews||0)}
+SEED.forEach(r=>leads.set("c"+r[0],{id:"c"+r[0],cid:r[0],name:r[1],niche:r[2],addr:r[3],rating:r[4],reviews:r[5],site:r[6],phone:r[7],st:"Novo",note:"",log:[]}));
+let sel=null,fN="Todos",fS="Ativos",fSort="s",fT="";
+
+function kind(s){s=(s||"").toLowerCase();if(!s)return"none";if(/instagram|facebook/.test(s))return"insta";if(/wa\.me|wa\.link|whatsapp/.test(s))return"zap";if(/booksy|cashbarber|bestbarbers|bhairapp|nextfit|trinks|avec|maapp|prks\.com|meudoutor|saudevet/.test(s))return"book";if(/ifood|wabiz|saipos|accon|goomer|anota|delivery|kuppi|yooga|whatsmenu|vendizap|rappi|pedidosite|epadoca|mercadoshops/.test(s))return"deliv";if(/linktr|beacons|bio\.site|bit\.ly|mpgs|linkbio|carrd|sites\.google|wixsite|lovable\.app|pages\.dev|netlify|123meu|cartao-digital|keepo|msha\.ke|biolink|airgo|tinyurl|w\.app|lucro-local|\.site$/.test(s))return"link";return"site"}
+const KL={none:"sem site",insta:"só Instagram",zap:"só WhatsApp",book:"só app de agenda",deliv:"só app de delivery",link:"só link na bio",site:"tem site"};
+const mobile=p=>/\(\d\d\)\s?9\d{4}/.test(p||"");
+const bairro=a=>(a||"").split(" - ").pop();
+
+function score(l){
+  const k=kind(l.site),lead=Math.max(LEADER[l.niche]||0,TOP[l.niche]||0,l.reviews||0,1),rv=l.reviews||0,rt=l.rating||0;
+  const pres={none:35,insta:28,zap:25,link:25,deliv:20,book:18,site:0}[k];
+  const mov=Math.min(20,Math.round(Math.log10(rv+1)*6.5));
+  const nota=rt>=4.7?10:rt>=4.4?7:rt>=4?4:2;
+  let enc,encT;
+  if(BOOK.includes(l.niche)){enc=k==="book"?8:15;encT=k==="book"?"já paga app de agenda":"sem agenda online"}
+  else if(FOOD.includes(l.niche)){enc=k==="deliv"?12:8;encT=k==="deliv"?"paga comissão de app":"cardápio online"}
+  else if(CAT.includes(l.niche)){enc=12;encT="vitrine de produtos/estoque"}
+  else{enc=8;encT="orçamento pelo site"}
+  const ratio=rv/lead,vis=ratio<.15?10:ratio<.4?6:2;
+  const zap=mobile(l.phone)?10:3;
+  const parts=[
+    ["Presença digital",pres,35,KL[k],"#ff6b4a"],
+    ["Movimento",mov,20,num(rv)+" avaliações","#ffb84a"],
+    ["Nota no Google",nota,10,"★ "+String(rt).replace(".",","),"#ffd84a"],
+    ["Encaixe do plano",enc,15,encT,"#D2FF00"],
+    ["Distância do líder",vis,10,num(rv)+" vs "+num(lead),"#6b8cff"],
+    ["Contato",zap,10,mobile(l.phone)?"celular, chama no Zap":"fixo, melhor ligar","#5fe08a"]];
+  const total=parts.reduce((a,p)=>a+p[1],0);
+  let plan;
+  if(k==="site")plan=["Refazer o site","sob consulta","Já tem site. Vale olhar se está velho ou lento antes de oferecer."];
+  else if(BOOK.includes(l.niche))plan=["Site + Agendamento","a partir de R$ 500",k==="book"?"Hoje depende de app de terceiro. Ofereça site próprio com a agenda integrada.":"Cliente marca horário sozinho, sem ficar no Zap o dia todo."];
+  else if(FOOD.includes(l.niche)&&(k==="deliv"||l.reviews>1500))plan=["Loja Online","a partir de R$ 1.000",k==="deliv"?"Pedido direto no site, sem a comissão do app.":"Muito movimento: cardápio com pedido e pagamento online."];
+  else if(CAT.includes(l.niche))plan=["Site com vitrine","a partir de R$ 300","Estoque ou produtos com fotos e botão de WhatsApp em cada item."];
+  else plan=["Site do Negócio","a partir de R$ 300","Endereço, horário, fotos, avaliações e botão de WhatsApp."];
+  return{k,total,parts,plan,lead,temp:total>=85?"Quente":total>=70?"Morno":"Frio"};
+}
+const tcol=t=>t>=85?"var(--hot)":t>=70?"var(--warm)":"var(--cold)";
+function ring(t,size){const r=size/2-5,c=2*Math.PI*r;return`<div class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${tcol(t)}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*t/100} ${c}" transform="rotate(-90 ${size/2} ${size/2})"/></svg><b>${t}</b></div>`}
+
+function msg(l,s){
+  const first=l.name.split(/[-|•]/)[0].trim();
+  const gap={none:"vi que vocês ainda não têm um site próprio",insta:"vi que quem procura vocês no Google cai direto no Instagram",zap:"vi que o link de vocês no Google leva só pro WhatsApp",link:"vi que o link de vocês no Google é uma página de links",book:"vi que vocês usam um app de terceiro pra agenda",deliv:"vi que os pedidos de vocês vão por app de delivery",site:"dei uma olhada no site de vocês"}[s.k];
+  const offer=s.plan[0]==="Site + Agendamento"?"um site com agendamento online, onde o cliente marca sozinho":s.plan[0]==="Loja Online"?"um site com pedido online direto, sem comissão de app":"um site simples com endereço, horário, fotos e botão de WhatsApp";
+  return`Oi, tudo bem? Aqui é o Dart, da FLK! Studios. A gente faz sites pra pequenos negócios.\n\nAchei a ${first} no Google: ${String(l.rating).replace(".",",")} estrelas com ${num(l.reviews)} avaliações, parabéns! Só que ${gap}.\n\nMontei uma ideia de ${offer}. Posso te mandar uma prévia pra você ver como ficaria? Sem compromisso.`;
+}
+function waLink(l,text){const d=(l.phone||"").replace(/\D/g,"");return d?`https://wa.me/55${d}?text=${encodeURIComponent(text)}`:""}
+
+function visible(){
+  const t=fT.toLowerCase();
+  return[...leads.values()].map(l=>[l,score(l)]).filter(([l])=>
+    (fN==="Todos"||l.niche===fN)&&
+    (fS==="Todos"||(fS==="Ativos"?!["Descartado","Fechou"].includes(l.st):fS==="Quentes"?score(l).total>=85&&l.st!=="Descartado":l.st===fS))&&
+    (!t||(l.name+" "+l.addr).toLowerCase().includes(t))
+  ).sort((a,b)=>fSort==="r"?b[0].reviews-a[0].reviews:fSort==="n"?a[0].name.localeCompare(b[0].name):b[1].total-a[1].total);
+}
+
+function renderKpis(){
+  const all=[...leads.values()];
+  $("kHot").textContent=all.filter(l=>l.st!=="Descartado"&&score(l).total>=85).length;
+  $("kAll").textContent=all.filter(l=>l.st!=="Descartado").length;
+  $("kTalk").textContent=all.filter(l=>TALK.includes(l.st)).length;
+  $("kWon").textContent=all.filter(l=>l.st==="Fechou").length;
+  const ns=new Set(all.map(l=>l.niche));
+  $("where").textContent=`${num(all.length)} negócios · ${ns.size} nichos`;
+  $("chips").innerHTML=["Todos",...[...ns].sort()].map(n=>`<button class="chip" type="button" data-n="${esc(n)}" aria-pressed="${n===fN}">${esc(n)}</button>`).join("");
+}
+function renderList(){
+  const v=visible();
+  $("list").innerHTML=v.length?v.map(([l,s])=>`<button class="lead" type="button" data-id="${esc(l.id)}" aria-current="${l.id===sel}">${ring(s.total,52)}<div><h3>${esc(l.name)}</h3><div class="meta">${esc(l.niche)} · ${esc(bairro(l.addr))}${l.st!=="Novo"?" · "+esc(l.st):""}</div><div class="tags"><span class="tag ${s.k==="site"?"g":"r"}">${KL[s.k]}</span><span class="tag">★ ${esc(String(l.rating).replace(".",","))} · ${num(l.reviews)}</span><span class="tag s">${esc(s.plan[0])}</span></div></div></button>`).join(""):`<div class="empty">Nenhum lead com esses filtros.</div>`;
+}
+function renderDetail(){
+  const d=$("detail"),l=leads.get(sel);
+  if(!l){d.innerHTML=`<div class="sec"><h4>Escolha um lead</h4><p class="hint">Toque num negócio da lista para ver o diagnóstico, a nota e a mensagem pronta.</p></div>`;return}
+  const s=score(l),m=l.draft||msg(l,s),wa=waLink(l,m),maps=l.cid&&/^\d+$/.test(l.cid)?`https://maps.google.com/?cid=${l.cid}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.name+" "+l.addr)}`;
+  const found=[KL[s.k],l.rating<4.5?"nota "+String(l.rating).replace(".",","):"nota alta",l.reviews>=1000?"muito movimento":l.reviews<100?"pouca avaliação":"",mobile(l.phone)?"tem celular":"só fixo"].filter(Boolean);
+  d.innerHTML=`
+  <div class="hero"><div><button class="btn back" type="button" id="back">← Lista</button><br class="back"><span class="pill">${esc(l.niche)} · Google Maps</span><h2>${esc(l.name)}</h2><div class="meta">${esc(l.phone||"sem telefone")} · ${esc(l.addr)}</div></div><div class="big">${ring(s.total,92)}<div class="temp" style="color:${tcol(s.total)}">● ${s.temp}</div></div></div>
+  <div class="acts">
+    ${wa&&mobile(l.phone)?`<a class="btn lime" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>`:""}
+    ${l.phone?`<a class="btn" href="tel:${esc(l.phone.replace(/\D/g,""))}">Ligar ${esc(l.phone)}</a>`:""}
+    <a class="btn" href="${esc(maps)}" target="_blank" rel="noopener">Ver no Maps</a>
+    ${l.site&&/^[\w.-]+\.[a-z]{2,}/i.test(l.site)?`<a class="btn" href="https://${esc(l.site.replace(/^https?:\/\//,""))}" target="_blank" rel="noopener">Link atual</a>`:""}
+  </div>
+  <div class="sec"><div class="stats">
+    <div class="stat"><span class="lab">Nota</span><strong style="color:${l.rating<4.5?"var(--hot)":"var(--ink)"}">★ ${esc(String(l.rating).replace(".",","))}</strong></div>
+    <div class="stat"><span class="lab">Avaliações</span><strong>${num(l.reviews)}</strong></div>
+    <div class="stat"><span class="lab">Líder do nicho</span><strong>${num(s.lead)}</strong><small>avaliações</small></div>
+    <div class="stat"><span class="lab">Site</span><strong style="color:${s.k==="site"?"var(--ink)":"var(--lime)"}">${s.k==="none"?"não tem":s.k==="site"?"tem":"fraco"}</strong><small>${KL[s.k]}</small></div>
+  </div>
+  <div class="tags" style="margin-top:10px">${found.map(f=>`<span class="tag r">${esc(f)}</span>`).join("")}</div></div>
+  <div class="sec"><h4>Por que ${s.total} pontos</h4>
+    <div class="stack">${s.parts.filter(p=>p[1]).map(p=>`<i style="flex:${p[1]};background:${p[4]}"></i>`).join("")}</div>
+    <div class="why">${s.parts.map(p=>`<div class="row"><span>${p[0]}</span><span class="tr"><i style="width:${p[1]/p[2]*100}%;background:${p[4]}"></i></span><b>+${p[1]}</b><span>${esc(p[3])}</span></div>`).join("")}</div>
+  </div>
+  <div class="sec"><div class="plan"><div><span class="lab">Plano sugerido</span><strong>${esc(s.plan[0])}</strong><p>${esc(s.plan[1])} · ${esc(s.plan[2])}</p></div></div>
+    <p class="hint">Antes de mandar a mensagem, monte uma prévia do site com o nome, a nota e as fotos dele no Google. É isso que faz o dono responder.</p></div>
+  <div class="sec"><h4>Mensagem pronta</h4><textarea id="msg" aria-label="Mensagem para o lead">${esc(m)}</textarea>
+    <div class="acts" style="padding:8px 0 0;border:0"><button class="btn lime" type="button" id="copy">Copiar mensagem</button><button class="btn" type="button" id="reset">Refazer texto</button></div>
+    <p class="hint">O botão WhatsApp abre a conversa com o texto acima já escrito. Mande um por vez e pare se a pessoa pedir.</p></div>
+  <div class="sec"><h4>Etapa</h4><div class="flow">${FLOW.map(f=>`<button class="chip" type="button" data-st="${f}" aria-pressed="${l.st===f}">${f}</button>`).join("")}</div>
+    <h4 style="margin-top:14px">Anotações</h4><textarea id="note" aria-label="Anotações" style="min-height:80px" placeholder="Quem atendeu, quando retornar…">${esc(l.note)}</textarea>
+    <ul class="log">${(l.log||[]).slice(-6).reverse().map(x=>`<li>${esc(new Date(x.t).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}))} · ${esc(x.s)}</li>`).join("")||"<li>Sem histórico ainda</li>"}</ul>
+    <p class="hint">Etapa e anotações ficam salvas na sua conta.</p></div>`;
+}
+function render(){tops();renderKpis();renderList();renderDetail()}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),1800)}
+
+async function save(l){
+  if(!sb)return;
+  const row={id:l.id,cid:l.cid||"",name:l.name,niche:l.niche,addr:l.addr||"",rating:l.rating||0,reviews:l.reviews||0,site:l.site||"",phone:l.phone||"",st:l.st,note:l.note||"",log:l.log||[]};
+  const{error}=await sb.from("radar_leads").upsert(row);if(error)toast("Não consegui salvar");
+}
+
+function pick(id){sel=id;renderList();renderDetail();$("detail").classList.add("open");if(innerWidth<980)$("detail").scrollTop=0}
+$("list").addEventListener("click",e=>{const b=e.target.closest(".lead");if(b)pick(b.dataset.id)});
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){fN=b.dataset.n;renderKpis();renderList()}});
+$("fStatus").innerHTML=["Ativos","Quentes","Todos",...FLOW].map(f=>`<option>${f}</option>`).join("");
+$("fStatus").onchange=e=>{fS=e.target.value;renderList()};
+$("fSort").onchange=e=>{fSort=e.target.value;renderList()};
+$("fText").oninput=e=>{fT=e.target.value;renderList()};
+$("detail").addEventListener("click",async e=>{
+  const l=leads.get(sel);if(!l)return;
+  if(e.target.id==="back"){$("detail").classList.remove("open");return}
+  if(e.target.id==="copy"){try{await navigator.clipboard.writeText($("msg").value);toast("Mensagem copiada")}catch{$("msg").select();toast("Selecionei o texto: copie à mão")}return}
+  if(e.target.id==="reset"){delete l.draft;renderDetail();return}
+  const st=e.target.closest("[data-st]");
+  if(st&&st.dataset.st!==l.st){l.st=st.dataset.st;l.log=[...(l.log||[]),{t:Date.now(),s:l.st}].slice(-30);render();await save(l);toast("Etapa: "+l.st)}
+});
+$("detail").addEventListener("input",e=>{const l=leads.get(sel);if(!l)return;if(e.target.id==="msg"){l.draft=e.target.value;const a=$("detail").querySelector('a.btn.lime');if(a)a.href=waLink(l,l.draft)}});
+$("detail").addEventListener("change",async e=>{const l=leads.get(sel);if(l&&e.target.id==="note"){l.note=e.target.value;await save(l);toast("Anotação salva")}});
+
+
+function start(){if(!sel){const v=visible();sel=v[0]?.[0].id||null}render();if(innerWidth<980)$("detail").classList.remove("open")}
+const rowToLead=r=>({id:r.id,cid:r.cid,name:r.name,niche:r.niche,addr:r.addr,rating:Number(r.rating)||0,reviews:r.reviews||0,site:r.site,phone:r.phone,st:r.st,note:r.note,log:r.log||[]});
+async function load(){
+  let all=[],from=0;
+  for(;;){const{data,error}=await sb.from("radar_leads").select("*").range(from,from+999);if(error){toast("Erro ao carregar: "+error.message);return}all=all.concat(data);if(data.length<1000)break;from+=1000}
+  if(!all.length){const seed=await fetch("carga-inicial.json").then(r=>r.ok?r.json():[]).catch(()=>[]);
+    for(let k=0;k<seed.length;k+=200){const{error}=await sb.from("radar_leads").upsert(seed.slice(k,k+200),{ignoreDuplicates:true});if(error){toast("Erro na carga: "+error.message);break}}
+    if(seed.length){toast("Carga inicial feita");return load()}}
+  leads.clear();all.forEach(r=>leads.set(r.id,rowToLead(r)));start();
+  sb.channel("radar").on("postgres_changes",{event:"*",schema:"public",table:"radar_leads"},p=>{const r=p.new;if(r&&r.id){const cur=leads.get(r.id)||{};leads.set(r.id,{...rowToLead(r),draft:cur.draft});renderKpis();renderList();if(!["note","msg"].includes(document.activeElement?.id))renderDetail()}}).subscribe();
+}
+const sb=window.supabase.createClient("https://leysofvftpgocigqqgzi.supabase.co","sb_publishable_i5CqcTOw2U9amGelpwcuxg_d-nYXdxu");
+const DONO="dart@flkstudios.com.br";
+function gate(on){$("login").hidden=!on;document.querySelector("main").hidden=on;document.querySelector(".bar").hidden=on;document.querySelector(".kpis").hidden=on}
+async function check(){const{data:{session}}=await sb.auth.getSession();
+  if(session&&session.user.email===DONO){gate(false);$("sair").hidden=false;load()}
+  else{gate(true);if(session){$("lMsg").textContent="Esta conta não tem acesso ao Radar.";await sb.auth.signOut()}}}
+$("lForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("lEmail").value.trim().toLowerCase();
+  if(!$("lCode").hidden&&$("lCode").value.trim()){const{error}=await sb.auth.verifyOtp({email,token:$("lCode").value.trim(),type:"email"});$("lMsg").textContent=error?"Código inválido ou vencido.":"";if(!error)check();return}
+  $("lBtn").disabled=true;const{error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:email===DONO}});$("lBtn").disabled=false;
+  if(error){$("lMsg").textContent="Não consegui enviar: "+error.message;return}
+  $("lMsg").textContent="Enviei um e-mail. Toque no link ou digite o código abaixo.";$("lCode").hidden=false;$("lBtn").textContent="Entrar com o código"});
+$("sair").onclick=async()=>{await sb.auth.signOut();location.reload()};
+sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_IN")check()});
+check();
+}
+</script>
+</body>
+</html>
